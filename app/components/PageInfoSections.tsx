@@ -7,6 +7,7 @@ import {
   ZIWEI_INFO,
   type PageInfo,
 } from '@/lib/site-content';
+import { ILGAN_2027, ilganHref } from '@/lib/ilgan-2027';
 
 /**
  * 계산 페이지(/fortune, /ziwei) 입력 폼 아래에 붙는 해설 블록.
@@ -133,10 +134,44 @@ export default function PageInfoSections({
                 className="font-semibold text-purple-700 underline underline-offset-2 hover:text-purple-900"
               >
                 {language === 'ko'
-                  ? '가이드 아홉 편 전체 보기 →'
-                  : 'See all nine guides →'}
+                  ? '가이드 열아홉 편 전체 보기 →'
+                  : 'See all nineteen guides →'}
               </a>
             </p>
+          </div>
+        )}
+
+        {variant === 'fortune' && (
+          <div className="mt-9">
+            <h3 className="text-lg font-bold text-gray-900 md:text-xl">
+              {language === 'ko'
+                ? '2027 정미년, 일간별 운세 10편'
+                : '2027 by day master (10 guides)'}
+            </h3>
+            <p className="mt-1 text-sm leading-6 text-gray-600">
+              {language === 'ko'
+                ? '내 일간과 정화·미토가 만드는 십신 관계를 갈래별로 정리한 글입니다. 결과 화면에서 일간을 확인한 뒤 해당 편을 읽어 보세요.'
+                : 'Each guide reads the 2027 Fire Sheep year through one day master and its Ten Gods relation to the Fire stem and Earth branch.'}
+            </p>
+            <div className="mt-4 grid gap-2 sm:grid-cols-2">
+              {ILGAN_2027.map((guide) => (
+                <a
+                  key={guide.slug}
+                  href={ilganHref(guide)}
+                  className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 transition-shadow hover:border-purple-300 hover:shadow-md"
+                >
+                  <span aria-hidden="true" className="text-base">
+                    {guide.icon}
+                  </span>
+                  <span className="text-[15px] font-semibold text-gray-900">
+                    {guide.ilgan}({guide.hanja})
+                  </span>
+                  <span className="ml-auto text-xs text-slate-400">
+                    {language === 'ko' ? guide.stemRelation : guide.hanja}
+                  </span>
+                </a>
+              ))}
+            </div>
           </div>
         )}
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ILGAN_2027, ilganHref } from "@/lib/ilgan-2027";
 
 export const metadata: Metadata = {
   title: "2027년 정미년(丁未年) 붉은 양의 해 | 사주로 보는 정화·미토의 기운",
@@ -230,6 +231,34 @@ export default function Jeongmi2027Page() {
               일을 끝내고, 눈에 띄는 소비의 문을 반쯤 닫아 두는 것 — 이것이 정미년을 사주답게
               건너는 방법입니다.
             </p>
+          </section>
+
+          <section>
+            <h2 className="mb-2 text-xl font-bold text-slate-900">
+              일간별로 더 깊게 읽기
+            </h2>
+            <p>
+              같은 정미년도 일간이 무엇이냐에 따라 작용하는 십신이 달라집니다. 내 일간을 골라
+              해당 편을 읽으면 천간 정화·지지 미토와의 실제 관계, 지장간, 계절과 신강·신약에
+              따른 재물·직장·관계·건강 조언을 더 자세히 볼 수 있습니다.
+            </p>
+            <div className="mt-4 grid gap-2 sm:grid-cols-2">
+              {ILGAN_2027.map((guide) => (
+                <a
+                  key={guide.slug}
+                  href={ilganHref(guide)}
+                  className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm transition-shadow hover:border-purple-300 hover:shadow-md"
+                >
+                  <span aria-hidden="true" className="text-base">
+                    {guide.icon}
+                  </span>
+                  <span className="font-semibold text-slate-900">
+                    {guide.ilgan}({guide.hanja})
+                  </span>
+                  <span className="ml-auto text-xs text-slate-400">{guide.stemRelation}</span>
+                </a>
+              ))}
+            </div>
           </section>
         </div>
 

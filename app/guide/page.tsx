@@ -1,3 +1,23 @@
+import { ILGAN_2027, ILGAN_2027_SERIES, ilganHref } from "@/lib/ilgan-2027";
+
+const ilganGroup = {
+  key: ILGAN_2027_SERIES.key,
+  title: ILGAN_2027_SERIES.title,
+  caption: ILGAN_2027_SERIES.caption,
+  articles: ILGAN_2027.map((guide) => ({
+    href: ilganHref(guide),
+    icon: guide.icon,
+    title: `${guide.ilgan}(${guide.hanja}) 일간의 2027년 정미년 운세`,
+    tag: "일간별 운세",
+    description: guide.cardSummary,
+    points: [
+      `천간 정화 — ${guide.stemRelation}`,
+      `지지 미토 — ${guide.branchRelation}`,
+      guide.nature,
+    ],
+  })),
+};
+
 const groups = [
   {
     key: "basics",
@@ -67,6 +87,7 @@ const groups = [
       },
     ],
   },
+  ilganGroup,
   {
     key: "relation",
     title: "관계와 궁합",
@@ -221,10 +242,12 @@ export default function GuideIndexPage() {
         <h2 className="text-lg font-bold text-slate-900">어떤 순서로 읽으면 좋을까요?</h2>
         <p className="mt-2 text-[15px] leading-7 text-slate-700">
           처음이라면 <strong>사주팔자 기초 → 오행과 용신 → 십성</strong> 순서로 언어를 익히고,{" "}
-          <strong>2027년 정미년 → 대운과 세운 → 12띠별 운세</strong>로 시간을 읽은 뒤,{" "}
-          <strong>궁합</strong>으로 관계를, 마지막에 <strong>자미두수 12궁 → 14주성</strong>으로
-          사주와는 다른 지도를 만나 보시길 권합니다. 아홉 편을 순서대로 읽으면 대략 한 시간이고,
-          각 글은 5~8분 분량이라 하루에 두 편씩 나누어 읽어도 좋습니다.
+          <strong>2027년 정미년 → 12띠별 운세 → 일간별 운세</strong>로 시간을 읽은 뒤,{" "}
+          <strong>대운과 세운</strong>으로 흐름을 겹쳐 보고, <strong>궁합</strong>으로 관계를,
+          마지막에 <strong>자미두수 12궁 → 14주성</strong>으로 사주와는 다른 지도를 만나 보시길
+          권합니다. 열아홉 편을 순서대로 읽으면 대략 두 시간이고, 각 글은 5~8분 분량이라 하루에
+          두 편씩 나누어 읽어도 좋습니다. 일간별 운세는 급할 때 내 일간 한 편만 골라 읽어도
+          됩니다.
         </p>
         <p className="mt-3 text-[15px] leading-7 text-slate-700">
           이미 사주를 어느 정도 아는 분이라면 <strong>정미년 해설</strong>과{" "}

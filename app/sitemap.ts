@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { ILGAN_2027 } from "@/lib/ilgan-2027";
 
 const SITE_URL = "https://sajuopen.com";
 
@@ -84,6 +85,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    // 2027 정미년 10일간별 운세 (갑목 → 계수)
+    ...ILGAN_2027.map((guide) => ({
+      url: `${SITE_URL}/guide/${guide.slug}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
     {
       url: `${SITE_URL}/about`,
       lastModified,
