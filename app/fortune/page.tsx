@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { useLanguage } from '@/lib/LanguageContext';
 import LanguageToggle from '../components/LanguageToggle';
 import ShareButton from '../components/ShareButton';
+import PageInfoSections from '../components/PageInfoSections';
 import { isInNativeApp, requestPayment, type PaymentToken } from '@/lib/solana-bridge';
 
 export default function FortunePage() {
@@ -117,12 +118,13 @@ export default function FortunePage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-600 to-indigo-700 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br from-purple-600 to-indigo-700 px-4 py-10">
       <LanguageToggle />
 
+      <div className="mx-auto flex w-full max-w-2xl flex-col items-center gap-6">
       {/* Loading Screen */}
       {loading && (
-        <div className="max-w-2xl w-full bg-white rounded-3xl shadow-2xl p-8 md:p-12">
+        <div className="w-full bg-white rounded-3xl shadow-2xl p-8 md:p-12">
           <div className="text-center">
             <div className="mb-8">
               <div className="inline-block animate-spin rounded-full h-24 w-24 border-8 border-purple-200 border-t-purple-600 mb-6"></div>
@@ -160,7 +162,7 @@ export default function FortunePage() {
 
       {/* Main Content */}
       {!loading && (
-      <div className="max-w-2xl w-full bg-white rounded-3xl shadow-2xl p-8 md:p-12">
+      <div className="w-full bg-white rounded-3xl shadow-2xl p-8 md:p-12">
         {/* Step 1: Birth Date */}
         {step === 1 && (
           <div className="text-center">
@@ -715,6 +717,9 @@ export default function FortunePage() {
         )}
       </div>
       )}
+
+      {!loading && <PageInfoSections variant="fortune" />}
+      </div>
     </div>
   );
 }

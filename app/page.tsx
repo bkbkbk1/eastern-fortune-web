@@ -2,6 +2,7 @@
 
 import { useLanguage } from '@/lib/LanguageContext';
 import LanguageToggle from './components/LanguageToggle';
+import HomeGuideList from './components/HomeGuideList';
 
 export default function Home() {
   const { t } = useLanguage();
@@ -98,7 +99,8 @@ export default function Home() {
               <h2 className="text-2xl font-bold text-gray-800">{t.home.guide.title}</h2>
             </div>
             <p className="text-center text-gray-700 mb-4">{t.home.guide.desc}</p>
-            <div className="flex justify-center">
+            <HomeGuideList />
+            <div className="mt-6 flex justify-center">
               <a
                 href="/guide"
                 className="inline-block bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-semibold px-8 py-3 rounded-full hover:shadow-lg transition-all"

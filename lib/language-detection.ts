@@ -6,13 +6,71 @@ export function isLanguage(value: string | null | undefined): value is Language 
 }
 
 /**
- * 검색엔진·미리보기 크롤러 판별.
- * 크롤러는 보통 해외(미국) IP에서 접속하므로, 국가만 보고 영어를 내보내면
- * 한국어 검색 색인이 영어 페이지로 바뀔 수 있습니다. 그래서 크롤러에게는
- * 사이트 주 언어(한국어)를 그대로 보여 줍니다.
+ * 검색엔진·광고 심사·미리보기 크롤러 판별.
+ *
+ * 크롤러는 대부분 해외(미국) IP에서 접속합니다. 국가만 보고 영어를 내보내면
+ * `<title>`·`meta` 는 한국어인데 본문만 영어로 나가 한/영이 어긋나고,
+ * 검색 색인과 애드센스 심사가 엉뚱한 언어의 얇은 페이지를 보게 됩니다.
+ * 그래서 크롤러에게는 사이트 주 언어(한국어)를 일관되게 보여 줍니다.
+ *
+ * 주의: `Mediapartners-Google`(애드센스 심사), `APIs-Google`, `Google-Read-Aloud`,
+ * `Google Favicon`, `Lighthouse` 처럼 UA에 `bot` 이 들어가지 않는 구글 계열이
+ * 있어서 이름을 직접 나열합니다.
  */
-const CRAWLER_UA =
-  /bot|crawler|spider|crawling|slurp|Yeti|Daum|facebookexternalhit|Twitterbot|LinkedInBot|Pinterest|AhrefsBot|SemrushBot|GPTBot|ClaudeBot|Applebot|Google-InspectionTool|AdsBot/i;
+const CRAWLER_UA = new RegExp(
+  [
+    // 이름에 bot/spider 가 없는 구글 계열
+    'Mediapartners-Google',
+    'AdsBot-Google',
+    'Google-InspectionTool',
+    'Google-Read-Aloud',
+    'Google Favicon',
+    'GoogleOther',
+    'Google-Site-Verification',
+    'APIs-Google',
+    'FeedFetcher-Google',
+    'Storebot-Google',
+    'Lighthouse',
+    'PageSpeed Insights',
+    // 검색·AI·미리보기 크롤러
+    'Googlebot',
+    'Googlebot-Image',
+    'bingbot',
+    'BingPreview',
+    'DuckDuckBot',
+    'Applebot',
+    'Yeti',
+    'NaverBot',
+    'Daum',
+    'Yandex',
+    'Baiduspider',
+    'GPTBot',
+    'OAI-SearchBot',
+    'ChatGPT-User',
+    'ClaudeBot',
+    'anthropic-ai',
+    'PerplexityBot',
+    'CCBot',
+    'facebookexternalhit',
+    'Twitterbot',
+    'LinkedInBot',
+    'Pinterest',
+    'Slackbot',
+    'TelegramBot',
+    'Discordbot',
+    'AhrefsBot',
+    'SemrushBot',
+    'MJ12bot',
+    'archive.org_bot',
+    // 일반 패턴
+    'bot',
+    'crawler',
+    'spider',
+    'crawling',
+    'slurp',
+  ].join('|'),
+  'i'
+);
 
 export function isCrawler(userAgent: string | null | undefined): boolean {
   return !!userAgent && CRAWLER_UA.test(userAgent);

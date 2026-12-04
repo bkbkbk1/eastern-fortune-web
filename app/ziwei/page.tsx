@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { useLanguage } from '@/lib/LanguageContext';
 import LanguageToggle from '../components/LanguageToggle';
 import ShareButton from '../components/ShareButton';
+import PageInfoSections from '../components/PageInfoSections';
 import { isInNativeApp, requestPayment, type PaymentToken } from '@/lib/solana-bridge';
 import type { ZiweiChart, ZiweiPalace } from '@orrery/core/types';
 import { FORTUNE_YEAR } from '@/lib/fortune-year';
@@ -234,11 +235,12 @@ export default function ZiweiPage() {
   const interpretationParts = result ? splitInterpretation(result.interpretation) : null;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-700 to-purple-800 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br from-indigo-700 to-purple-800 px-4 py-10">
       <LanguageToggle />
 
+      <div className="mx-auto flex w-full max-w-2xl flex-col items-center gap-6">
       {loading && (
-        <div className="max-w-2xl w-full bg-white rounded-3xl shadow-2xl p-8 text-center">
+        <div className="w-full bg-white rounded-3xl shadow-2xl p-8 text-center">
           <div className="inline-block animate-spin rounded-full h-20 w-20 border-8 border-purple-200 border-t-purple-600 mb-6"></div>
           <p className="text-xl font-bold text-gray-800 animate-pulse">{ziwei.labels.loading}</p>
           <p className="text-sm text-gray-500 mt-3">{language === 'en' ? 'Usually takes 20-30 seconds' : '보통 20~30초 정도 소요됩니다'}</p>
@@ -246,7 +248,7 @@ export default function ZiweiPage() {
       )}
 
       {!loading && (
-        <div className="max-w-2xl w-full bg-white rounded-3xl shadow-2xl p-8">
+        <div className="w-full bg-white rounded-3xl shadow-2xl p-8">
           <div className="flex flex-wrap justify-between items-center gap-2 mb-2 text-xs">
             <a href="/" className="text-gray-400 hover:text-purple-600 transition-colors">{ziwei.labels.backHome}</a>
             <span className="flex flex-wrap items-center gap-3">
@@ -578,6 +580,9 @@ export default function ZiweiPage() {
           </p>
         </div>
       )}
+
+      {!loading && <PageInfoSections variant="ziwei" />}
+      </div>
     </div>
   );
 }

@@ -1,0 +1,149 @@
+'use client';
+
+import { useLanguage } from '@/lib/LanguageContext';
+import {
+  FORTUNE_INFO,
+  GUIDE_ARTICLES,
+  ZIWEI_INFO,
+  type PageInfo,
+} from '@/lib/site-content';
+
+/**
+ * 계산 페이지(/fortune, /ziwei) 입력 폼 아래에 붙는 해설 블록.
+ *
+ * 폼·API·결제 흐름과는 완전히 분리되어 있어, 방문자가 계산을 하지 않고
+ * 페이지에 들어오기만 해도 읽을 거리(계산 원리·입력 요령·2027 정미년
+ * 포인트·FAQ·관련 가이드)가 남습니다. 화면 언어에 맞춰 ko/en 이 통째로
+ * 바뀌고, FAQ 는 구조화 데이터(FAQPage)로도 함께 내보냅니다.
+ */
+export default function PageInfoSections({
+  variant,
+}: {
+  variant: 'fortune' | 'ziwei';
+}) {
+  const { language } = useLanguage();
+  const info: PageInfo = variant === 'fortune' ? FORTUNE_INFO[language] : ZIWEI_INFO[language];
+
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: language === 'ko' ? 'ko-KR' : 'en',
+    mainEntity: info.faq.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  };
+
+  const related = info.relatedHrefs
+    .map((href) => GUIDE_ARTICLES.find((article) => article.href === href))
+    .filter((article): article is (typeof GUIDE_ARTICLES)[number] => Boolean(article));
+
+  return (
+    <section aria-labelledby={`${variant}-info-title`} className="w-full">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
+
+      <div className="rounded-3xl bg-white p-7 shadow-2xl md:p-10">
+        <p className="text-xs font-semibold tracking-wide text-purple-600">
+          {info.kicker}
+        </p>
+        <h2
+          id={`${variant}-info-title`}
+          className="mt-2 text-2xl font-bold tracking-tight text-gray-900 md:text-3xl"
+        >
+          {info.title}
+        </h2>
+        <p className="mt-4 text-[15px] leading-8 text-gray-700">{info.lead}</p>
+
+        {info.sections.map((section) => (
+          <div key={section.heading} className="mt-9">
+            <h3 className="text-lg font-bold text-gray-900 md:text-xl">
+              {section.heading}
+            </h3>
+            {section.paragraphs.map((paragraph) => (
+              <p key={paragraph.slice(0, 24)} className="mt-3 text-[15px] leading-8 text-gray-700">
+                {paragraph}
+              </p>
+            ))}
+            {section.bullets && (
+              <ul className="mt-4 space-y-2.5">
+                {section.bullets.map((bullet) => (
+                  <li
+                    key={bullet.label}
+                    className="flex items-start gap-2.5 rounded-xl bg-gray-50 p-3.5 text-[15px] leading-7 text-gray-700"
+                  >
+                    <span aria-hidden="true" className="mt-1 text-purple-500">
+                      &#x2022;
+                    </span>
+                    <span>
+                      <strong className="text-gray-900">{bullet.label}</strong>
+                      {' — '}
+                      {bullet.text}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ))}
+
+        <div className="mt-10 rounded-2xl border border-purple-100 bg-purple-50/70 p-6">
+          <h3 className="text-lg font-bold text-gray-900 md:text-xl">{info.faqTitle}</h3>
+          <dl className="mt-4 space-y-4">
+            {info.faq.map((item) => (
+              <div key={item.q}>
+                <dt className="text-[15px] font-semibold text-gray-900">Q. {item.q}</dt>
+                <dd className="mt-1 text-[15px] leading-8 text-gray-700">{item.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        {related.length > 0 && (
+          <div className="mt-9">
+            <h3 className="text-lg font-bold text-gray-900 md:text-xl">{info.relatedTitle}</h3>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              {related.map((article) => (
+                <a
+                  key={article.href}
+                  href={article.href}
+                  className="rounded-xl border border-slate-200 bg-white p-4 transition-shadow hover:border-purple-300 hover:shadow-md"
+                >
+                  <div className="flex items-center gap-2 text-xs font-semibold text-purple-700">
+                    <span aria-hidden="true" className="text-base">
+                      {article.icon}
+                    </span>
+                    <span>{article.tag[language]}</span>
+                  </div>
+                  <p className="mt-1.5 text-[15px] font-semibold text-gray-900">
+                    {article.title[language]}
+                  </p>
+                  <p className="mt-1 text-sm leading-6 text-gray-600">
+                    {article.summary[language]}
+                  </p>
+                </a>
+              ))}
+            </div>
+            <p className="mt-4 text-sm">
+              <a
+                href="/guide"
+                className="font-semibold text-purple-700 underline underline-offset-2 hover:text-purple-900"
+              >
+                {language === 'ko'
+                  ? '가이드 아홉 편 전체 보기 →'
+                  : 'See all nine guides →'}
+              </a>
+            </p>
+          </div>
+        )}
+
+        <p className="mt-8 border-t border-gray-100 pt-5 text-xs leading-6 text-gray-500">
+          {info.disclaimer}
+        </p>
+      </div>
+    </section>
+  );
+}

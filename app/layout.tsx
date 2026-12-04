@@ -6,6 +6,7 @@ import "./globals.css";
 import { Providers } from "./providers";
 import { Analytics } from '@vercel/analytics/react';
 import { resolveServerLanguage } from "@/lib/language-detection";
+import { getAdsenseClient } from "@/lib/adsense";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,12 +27,7 @@ const SITE_TITLE = "2027 정미년 AI 사주 & 자미두수 운세 | sajuopen.co
  * 아래 스크립트와 /ads.txt 가 자동으로 활성화됩니다.
  * 값이 없으면 아무것도 렌더링하지 않으므로 승인 전에도 안전합니다.
  */
-const ADSENSE_PUB_ID = process.env.NEXT_PUBLIC_ADSENSE_ID?.trim() ?? "";
-const ADSENSE_CLIENT = /^pub-\d{16}$/.test(ADSENSE_PUB_ID)
-  ? ADSENSE_PUB_ID
-  : /^ca-pub-\d{16}$/.test(ADSENSE_PUB_ID)
-    ? ADSENSE_PUB_ID.replace(/^ca-/, "")
-    : "";
+const ADSENSE_CLIENT = getAdsenseClient();
 const SITE_DESCRIPTION =
   "생년월일시만 입력하면 AI가 2027년 정미년 사주팔자와 자미두수 명반을 풀어드립니다. 재물운·직업운·건강운·애정운·투자운까지 13가지 카테고리 상세 해설을 무료로 확인하세요.";
 
