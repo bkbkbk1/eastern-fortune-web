@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { cookies, headers } from "next/headers";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -118,18 +117,25 @@ export default async function RootLayout({
 
   return (
     <html lang={initialLang ?? "ko"}>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      {/*
+       * AdSense 승인용 스니펫은 next/script(strategy="afterInteractive") 로 넣으면
+       * 클라이언트에서 나중에 삽입되어 정적 HTML <head> 에 <link rel="preload"> 만 남습니다.
+       * 구글의 '애드센스 코드 스니펫' 검증은 서버 응답 HTML 의 <head> 안에
+       * <script async src=".../adsbygoogle.js?client=ca-pub-..."> 가 그대로 있는지를 보므로,
+       * 여기서 일반 <script> 태그로 직접 렌더링합니다.
+       */}
+      <head>
         {ADSENSE_CLIENT ? (
-          <Script
-            id="google-adsense-account"
+          <script
             async
-            strategy="afterInteractive"
             crossOrigin="anonymous"
             src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-${ADSENSE_CLIENT}`}
           />
         ) : null}
+      </head>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      >
         <Providers initialLang={initialLang}>{children}</Providers>
         <Analytics />
       </body>
