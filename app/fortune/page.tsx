@@ -5,6 +5,7 @@ import { useLanguage } from '@/lib/LanguageContext';
 import LanguageToggle from '../components/LanguageToggle';
 import ShareButton from '../components/ShareButton';
 import PageInfoSections from '../components/PageInfoSections';
+import KakaoAdFit from '../components/KakaoAdFit';
 import { isInNativeApp, requestPayment, type PaymentToken } from '@/lib/solana-bridge';
 
 export default function FortunePage() {
@@ -719,6 +720,7 @@ export default function FortunePage() {
       )}
 
       {!loading && <PageInfoSections variant="fortune" />}
+      {!loading && <KakaoAdFit />}
       </div>
     </div>
   );

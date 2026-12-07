@@ -5,6 +5,7 @@ import { useLanguage } from '@/lib/LanguageContext';
 import LanguageToggle from '../components/LanguageToggle';
 import ShareButton from '../components/ShareButton';
 import PageInfoSections from '../components/PageInfoSections';
+import KakaoAdFit from '../components/KakaoAdFit';
 import { isInNativeApp, requestPayment, type PaymentToken } from '@/lib/solana-bridge';
 import type { ZiweiChart, ZiweiPalace } from '@orrery/core/types';
 import { FORTUNE_YEAR } from '@/lib/fortune-year';
@@ -582,6 +583,7 @@ export default function ZiweiPage() {
       )}
 
       {!loading && <PageInfoSections variant="ziwei" />}
+      {!loading && <KakaoAdFit />}
       </div>
     </div>
   );

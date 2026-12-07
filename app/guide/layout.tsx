@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import SiteHeader from "../components/SiteHeader";
 import SiteFooter from "../components/SiteFooter";
+import KakaoAdFit from "../components/KakaoAdFit";
 
 export const metadata: Metadata = {
   title: "사주·자미두수 가이드 | 2027년 정미년 운세 읽는 법",
@@ -48,6 +49,10 @@ export default function GuideLayout({
     <div className="min-h-screen bg-slate-50">
       <SiteHeader />
       {children}
+      {/* 가이드 본문이 끝난 뒤, 푸터 위 광고 한 곳 */}
+      <div className="mx-auto max-w-3xl px-5 pb-10">
+        <KakaoAdFit />
+      </div>
       <SiteFooter />
     </div>
   );

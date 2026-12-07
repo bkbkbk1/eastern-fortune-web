@@ -3,6 +3,7 @@
 import { useLanguage } from '@/lib/LanguageContext';
 import LanguageToggle from './components/LanguageToggle';
 import HomeGuideList from './components/HomeGuideList';
+import KakaoAdFit from './components/KakaoAdFit';
 
 export default function Home() {
   const { t } = useLanguage();
@@ -108,6 +109,11 @@ export default function Home() {
                 {t.home.guide.button}
               </a>
             </div>
+          </div>
+
+          {/* 광고 */}
+          <div className="mt-8">
+            <KakaoAdFit />
           </div>
 
           {/* Footer Links */}
