@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { calculateSajuEnriched } from '@/lib/saju-calculator';
 import { interpretSaju } from '@/lib/chatgpt-interpreter';
+import { FORTUNE_YEAR } from '@/lib/fortune-year';
 
 export async function POST(req: NextRequest) {
   try {
@@ -26,11 +27,14 @@ export async function POST(req: NextRequest) {
       ? (gender === 'male' ? 'Male' : 'Female')
       : (gender === 'male' ? '남성' : '여성');
 
-    const fortune = await interpretSaju(enriched.pillars, genderLabel, language, enriched.daewoon);
+    const fortune = await interpretSaju(enriched.pillars, genderLabel, language, enriched);
 
     return NextResponse.json({
       pillars: enriched.pillars,
       pillarDetails: enriched.pillarDetails,
+      elementSummary: enriched.elementSummary,
+      relations: enriched.relations,
+      fortuneYear: { year: FORTUNE_YEAR, ganzi: enriched.fortuneYearGanzi, label: enriched.fortuneYearLabel },
       daewoon: enriched.daewoon,
       fortune
     });
