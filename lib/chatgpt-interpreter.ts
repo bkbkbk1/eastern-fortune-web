@@ -7,7 +7,7 @@ import type {
   SajuPillarDetail,
   SajuPillars,
 } from './saju-calculator';
-import { findCurrentDaewoon } from './saju-calculator';
+import { findCurrentDaewoon, ganNames } from './saju-calculator';
 import { FORTUNE_YEAR } from './fortune-year';
 
 const openai = new OpenAI({
@@ -113,11 +113,11 @@ function formatCounts(counts: Record<string, number>, language: string): string 
 
 function monthRelationEn(rel: string): string {
   const map: Record<string, string> = {
-    '비겁': 'Peer (비겁)',
-    '식상': 'Output (식상)',
-    '재성': 'Wealth (재성)',
-    '관성': 'Officer (관성)',
-    '인성': 'Resource (인성)',
+    '비겁': 'Peer',
+    '식상': 'Output',
+    '재성': 'Wealth',
+    '관성': 'Officer',
+    '인성': 'Resource',
   };
   const m = rel.match(/^([^(]+)\((.+)\)$/);
   if (!m) return rel;
@@ -359,6 +359,270 @@ ${dataBlock}
 7. JSON 외의 텍스트(코드블록·설명·인사말)는 절대 출력하지 말 것`;
 }
 
+// ---------------------------------------------------------------------------
+// Deterministic fallback (OpenAI 호출 실패 시 @orrery/core 원국 데이터만으로 구성)
+// ---------------------------------------------------------------------------
+
+const ELEMENT_INDUSTRY_KO: Record<string, string> = {
+  목: '교육·출판·기획·콘텐츠·농림·의류',
+  화: '마케팅·미디어·콘텐츠·에너지·요식·뷰티',
+  토: '부동산·건설·유통·공공·중개',
+  금: '금융·회계·법무·기계·제조·보안',
+  수: '무역·물류·상담·IT·서비스·여행',
+};
+
+const ELEMENT_TRAIT_KO: Record<string, string> = {
+  목: '성장·기획·추진력',
+  화: '표현·열정·확산',
+  토: '중재·축적·안정',
+  금: '결단·규율·수확',
+  수: '유연·지혜·저장',
+};
+
+const ELEMENT_BODY_KO: Record<string, string> = {
+  목: '간·담·근육·눈',
+  화: '심장·혈관·소장·수면',
+  토: '위·비장·소화기',
+  금: '폐·대장·피부·호흡기',
+  수: '신장·방광·허리·뼈',
+};
+
+const ELEMENT_LUCKY_KO: Record<string, { colors: string[]; numbers: string[]; directions: string[] }> = {
+  목: { colors: ['녹색', '청색', '옥색'], numbers: ['3', '8', '38'], directions: ['동쪽', '동남쪽', '동북쪽'] },
+  화: { colors: ['빨간색', '주황색', '자주색'], numbers: ['2', '7', '27'], directions: ['남쪽', '동남쪽', '남서쪽'] },
+  토: { colors: ['노란색', '황토색', '갈색'], numbers: ['5', '10', '50'], directions: ['남서쪽', '북동쪽', '중앙'] },
+  금: { colors: ['흰색', '은색', '금색'], numbers: ['4', '9', '49'], directions: ['서쪽', '서북쪽', '서남쪽'] },
+  수: { colors: ['검은색', '파란색', '회색'], numbers: ['1', '6', '16'], directions: ['북쪽', '북동쪽', '서북쪽'] },
+};
+
+const ELEMENT_INDUSTRY_EN: Record<string, string> = {
+  '목': 'education, publishing, planning, content, agriculture, apparel',
+  '화': 'marketing, media, content, energy, food service, beauty',
+  '토': 'real estate, construction, distribution, public sector, brokerage',
+  '금': 'finance, accounting, law, machinery, manufacturing, security',
+  '수': 'trade, logistics, consulting, IT, services, travel',
+};
+
+const ELEMENT_TRAIT_EN: Record<string, string> = {
+  '목': 'growth, planning and drive',
+  '화': 'expression, passion and expansion',
+  '토': 'mediation, accumulation and stability',
+  '금': 'decisiveness, discipline and harvest',
+  '수': 'flexibility, wisdom and storage',
+};
+
+const ELEMENT_BODY_EN: Record<string, string> = {
+  '목': 'liver, gallbladder, muscles and eyes',
+  '화': 'heart, blood vessels, small intestine and sleep',
+  '토': 'stomach, spleen and digestion',
+  '금': 'lungs, large intestine, skin and respiration',
+  '수': 'kidneys, bladder, lower back and bones',
+};
+
+const ELEMENT_LUCKY_EN: Record<string, { colors: string[]; numbers: string[]; directions: string[] }> = {
+  '목': { colors: ['green', 'blue', 'jade'], numbers: ['3', '8', '38'], directions: ['east', 'southeast', 'northeast'] },
+  '화': { colors: ['red', 'orange', 'purple'], numbers: ['2', '7', '27'], directions: ['south', 'southeast', 'southwest'] },
+  '토': { colors: ['yellow', 'ochre', 'brown'], numbers: ['5', '10', '50'], directions: ['southwest', 'northeast', 'center'] },
+  '금': { colors: ['white', 'silver', 'gold'], numbers: ['4', '9', '49'], directions: ['west', 'northwest', 'southwest'] },
+  '수': { colors: ['black', 'blue', 'gray'], numbers: ['1', '6', '16'], directions: ['north', 'northeast', 'northwest'] },
+};
+
+const GENERATOR_OF: Record<string, string> = { 목: '수', 화: '목', 토: '화', 금: '토', 수: '금' };
+const CONTROLLER_OF: Record<string, string> = { 목: '금', 화: '수', 토: '목', 금: '화', 수: '토' };
+const CONTROLS_OF: Record<string, string> = { 목: '토', 화: '금', 토: '수', 금: '목', 수: '화' };
+const GENERATES_OF: Record<string, string> = { 목: '화', 화: '토', 토: '금', 금: '수', 수: '목' };
+
+function pickGapElement(summary: ElementSummary): string {
+  const order = ['목', '화', '토', '금', '수'];
+  const pool = summary.lacking.length ? summary.lacking : order;
+  const priority = [GENERATOR_OF[summary.dayMasterElement], summary.dayMasterElement];
+  let best = pool[0];
+  let bestScore = Number.POSITIVE_INFINITY;
+  for (const el of pool) {
+    const idx = priority.indexOf(el);
+    const score = ((summary.visibleCounts as Record<string, number>)[el] ?? 0) * 10 + (idx >= 0 ? idx : 5);
+    if (score < bestScore) {
+      bestScore = score;
+      best = el;
+    }
+  }
+  return best;
+}
+
+/**
+ * OpenAI 호출이 실패해도 @orrery/core로 이미 계산된 원국 데이터만으로
+ * FortuneResult의 모든 필드를 채워 화면이 깨지지 않게 하는 기본 풀이.
+ */
+export function buildFallbackFortune(
+  pillars: SajuPillars,
+  gender: string,
+  language: string,
+  enriched?: EnrichedSajuData
+): FortuneResult {
+  const isEn = language === 'en';
+  const isMale = gender === '남성' || gender === 'Male';
+  const dayNameKo = ganNames[pillars.dayMaster] ?? pillars.dayMaster;
+  const summary = enriched?.elementSummary;
+  const dayEl = summary?.dayMasterElement ?? '';
+  const gap = summary ? pickGapElement(summary) : '';
+  const strongestList = summary?.strongest ?? [];
+  const strongest = strongestList.join('·');
+  const strongestKey = strongestList[0] ?? '';
+  const lackingList = summary?.lacking ?? [];
+  const lacking = lackingList.join('·');
+  const monthBranchEl = summary?.monthBranchElement ?? '';
+  const monthRel = summary?.monthRelation ?? '';
+  const countsKo = summary
+    ? (['목', '화', '토', '금', '수'] as const).map((e) => `${e} ${summary.visibleCounts[e]}`).join('·')
+    : '';
+  const countsEn = summary
+    ? (['목', '화', '토', '금', '수'] as const).map((e) => `${ELEMENT_EN[e] ?? e} ${summary.visibleCounts[e]}`).join(' · ')
+    : '';
+  const current = enriched ? findCurrentDaewoon(enriched.daewoon) : undefined;
+  const curIdx = enriched && current ? enriched.daewoon.indexOf(current) : -1;
+  const next = enriched && curIdx >= 0 ? enriched.daewoon[curIdx + 1] : undefined;
+  const yearRel = enriched?.relations.toFortuneYear.slice(0, 2).join(' / ') ?? '';
+  const monthDetail = enriched?.pillarDetails.month;
+  const hourDetail = enriched?.pillarDetails.hour;
+  const dayDetail = enriched?.pillarDetails.day;
+  const gapLuckyKo = ELEMENT_LUCKY_KO[gap] ?? ELEMENT_LUCKY_KO['토'];
+  const gapLuckyEn = ELEMENT_LUCKY_EN[gap] ?? ELEMENT_LUCKY_EN['토'];
+  const gapIndustryKo = ELEMENT_INDUSTRY_KO[gap] ?? '';
+  const gapIndustryEn = ELEMENT_INDUSTRY_EN[gap] ?? '';
+  const gapBodyKo = ELEMENT_BODY_KO[gap] ?? '';
+  const gapBodyEn = ELEMENT_BODY_EN[gap] ?? '';
+  const strongBodyKo = ELEMENT_BODY_KO[strongestKey] ?? '';
+  const strongBodyEn = ELEMENT_BODY_EN[strongestKey] ?? '';
+  const gapTraitKo = ELEMENT_TRAIT_KO[gap] ?? '';
+  const gapTraitEn = ELEMENT_TRAIT_EN[gap] ?? '';
+  const strongTraitKo = ELEMENT_TRAIT_KO[strongestKey] ?? '';
+  const strongTraitEn = ELEMENT_TRAIT_EN[strongestKey] ?? '';
+  const yearLabelKo = `${FORTUNE_YEAR}년 정미(丁未)`;
+  const yearLabelEn = `${FORTUNE_YEAR}, the Year of the Fire Sheep (丁未)`;
+  const spouseStarKo = isMale ? '재성' : '관성';
+  const spouseElKo = dayEl ? (isMale ? CONTROLS_OF[dayEl] ?? '' : CONTROLLER_OF[dayEl] ?? '') : '';
+  const spouseStarEn = isMale ? 'Wealth star' : 'Officer star';
+  const spouseElEn = spouseElKo ? ELEMENT_EN[spouseElKo] ?? spouseElKo : '';
+  const dayNameEn = `${pillars.dayMaster} ${ELEMENT_EN[dayEl] ?? dayEl}`.trim();
+  const strongestEn = strongestList.map((e) => ELEMENT_EN[e] ?? e).join(' · ');
+  const lackingEn = lackingList.map((e) => ELEMENT_EN[e] ?? e).join(' · ');
+  const gapEn = ELEMENT_EN[gap] ?? gap;
+  const monthBranchEn = ELEMENT_EN[monthBranchEl] ?? monthBranchEl;
+  const monthRelEn = monthRelationEn(monthRel);
+
+  if (isEn) {
+    const gapLine = lacking
+      ? `The ${lackingEn} element does not appear on the surface, so it is helpful to supplement the ${gapEn} element.`
+      : `Among the elements, ${gapEn} is the weakest, so it is helpful to supplement it.`;
+    return {
+      overall: `※ Basic reading prepared from the computed chart data because the AI interpretation was temporarily unavailable.\nThe Day Master is ${dayNameEn} in the ${pillars.day} day pillar, and the month branch is ${monthBranchEn} (${monthRelEn}). The eight characters show ${countsEn}, with ${strongestEn} strongest. ${gapLine}${yearRel ? ` Relations with ${yearLabelEn}: ${yearRel}.` : ''}${current ? ` The current major period is ${current.ganzi} (ages ${current.ageStart}-${current.ageEnd}, ${current.stemSipsin}/${current.branchSipsin}).` : ''}`,
+      employment: `Career — with the month relation ${monthRelEn} and strong ${strongestEn}, fields related to the supplemental ${gapEn} element (${gapIndustryEn}) are favorable. Prepare applications and interviews around ${monthDetail ? `the month stem ${monthDetail.stem} (${monthDetail.stemSipsin})` : 'the month stem'}, and rely on the detailed AI reading for month-by-month timing.`,
+      workplace: `Workplace — the chart leans on ${strongestEn} (${strongTraitEn}), so pace control and cooperation matter. Add the ${gapEn} element's steadiness.${yearRel ? ` ${yearLabelEn} relations: ${yearRel}.` : ''}`,
+      jobChange: `Job change — ${next ? `around the next major period ${next.ganzi} (ages ${next.ageStart}-${next.ageEnd})` : 'under the next major period'} a change of environment is reasonable. Moving toward the ${gapEn} element's fields (${gapIndustryEn}) is recommended; avoid rushing when clashes or punishments are active in ${FORTUNE_YEAR}.`,
+      relationships: `Relationships — strong ${strongestEn} highlights ${strongTraitEn}. Surrounding yourself with people and activities of the ${gapEn} element (${gapIndustryEn}) stabilizes relationships.`,
+      health: `Health — balance an excess of ${strongestEn} (${strongBodyEn}) against a shortage of ${gapEn} (${gapBodyEn}). Regular sleep and light aerobic exercise help.`,
+      love: `Love — the spouse star is the ${spouseStarEn} (${spouseElEn}). Building trust steadily is better than pushing; keep ${yearLabelEn} fluctuations in mind.`,
+      marriage: `Marriage — the day branch ${dayDetail?.branch ?? ''} (${dayDetail?.branchSipsin ?? ''}) is the spouse palace. Decide after watching the period when the ${gapEn} element is strengthened.`,
+      wealth: `Wealth — strong ${strongestEn} shows in the way you manage money as ${strongTraitEn}. Saving and spending habits that reinforce the ${gapEn} element are favorable, and delay major purchases during clash periods.`,
+      investment: `Investment — refer to assets and sectors of the ${gapEn} element (${gapIndustryEn}); avoid leverage and concentrate on diversification.`,
+      startup: `Startup — a business in the ${gapEn} element's fields (${gapIndustryEn}) complements the chart.${current ? ` Consider the flow of the current major period ${current.ganzi}.` : ''} Validate thoroughly before launching.`,
+      business: `Business — strong ${strongestEn} can push expansion too fast; temper it with the ${gapEn} element and keep contracts and settlements precise.`,
+      consumption: `Spending — ${strongTraitEn} can tilt your spending; budgeting records and the ${gapEn} element's colors and directions help restraint.`,
+      academic: `Study — under the month relation ${monthRelEn}, steady repetition works well. Use the ${gapEn} element's colors and directions in your study environment.`,
+      luckyColors: gapLuckyEn.colors,
+      luckyNumbers: gapLuckyEn.numbers,
+      luckyDirections: gapLuckyEn.directions,
+      goodHabits: [
+        'Keep regular sleep and wake times',
+        `Use the ${gapEn} element's colors (${gapLuckyEn.colors.join(', ')}) and direction (${gapLuckyEn.directions[0]})`,
+        'Wait a day before large purchases or contracts',
+        'Do light aerobic exercise three times a week',
+        'Write down plans and lessons learned',
+      ],
+      badHabits: [
+        'Impulsive spending',
+        'Late-night drinking and snacking',
+        'Replying on emotion',
+        'Signing contracts without checking',
+        'Procrastinating and letting things pile up',
+      ],
+      advice: `${FORTUNE_YEAR} key advice — 1) Choose fields and habits that supplement the ${gapEn} element (${gapTraitEn}); 2) Postpone big decisions when clashes or punishments overlap and verify twice; 3) ${current ? `Understand the ten god nature of the current major period ${current.ganzi} (${current.stemSipsin})` : 'Understand the current major period'} and value substance over expansion.`,
+    };
+  }
+
+  const gapLineKo = lacking
+    ? `${lacking} 기운이 겉으로 드러나지 않아 ${gap} 기운을 보완하는 것이 좋습니다.`
+    : `오행 중 가장 적은 ${gap} 기운을 보완하는 것이 좋습니다.`;
+
+  return {
+    overall: `※ AI 상세 해석 대신 원국 데이터로 정리한 기본 풀이입니다.\n일간은 ${dayNameKo}(${dayEl})로 ${pillars.day}일주이고, 월지 ${monthBranchEl} 기운 아래 「${monthRel}」의 월령을 받습니다. 원국 오행(8자)은 ${countsKo}이며 ${strongest} 기운이 가장 강합니다. ${gapLineKo}${yearRel ? ` ${yearLabelKo}와의 관계: ${yearRel}.` : ''}${current ? ` 현재 대운은 ${current.ganzi}(${current.ageStart}~${current.ageEnd}세, ${current.stemSipsin}/${current.branchSipsin})입니다.` : ''}`,
+    employment: `취업운 — 월령이 「${monthRel}」이고 ${strongest} 기운이 강한 원국입니다. 보완 오행인 ${gap} 기운을 살리는 분야(${gapIndustryKo})가 유리합니다. ${monthDetail ? `월간 ${monthDetail.stem}(${monthDetail.stemSipsin})` : '월간'}의 십신 흐름을 참고해 서류와 면접을 준비하세요.`,
+    workplace: `직장운 — ${hourDetail ? `시간(時干) ${hourDetail.stem}(${hourDetail.stemSipsin})` : '시간'}의 십신과 ${strongest} 기운이 강해 추진력이 앞서기 쉽습니다. ${gap} 기운의 절제를 더해 속도 조절과 협업에 신경 쓰세요.${yearRel ? ` ${yearLabelKo} 관계: ${yearRel}.` : ''}`,
+    jobChange: `이직운 — ${next ? `다음 대운 ${next.ganzi}(${next.ageStart}~${next.ageEnd}세)` : '다음 대운'} 전후로 환경 변화가 무난합니다. ${gap} 기운이 드는 분야(${gapIndustryKo})로의 이동을 권하며, ${FORTUNE_YEAR}년 충·형·파·해가 걸린 시기에는 조건을 충분히 확인한 뒤 움직이세요.`,
+    relationships: `대인관계운 — ${strongest} 기운이 강한 원국이라 ${strongTraitKo}의 성향이 도드라집니다. ${gap} 기운(${gapIndustryKo})의 사람·모임을 곁들이면 관계가 한층 안정됩니다.`,
+    health: `건강운 — ${strongest} 과다, ${gap} 부족의 균형을 살펴야 합니다. ${strongBodyKo} 쪽 부담과 ${gapBodyKo} 쪽 보강에 신경 쓰고, 규칙적인 수면과 가벼운 유산소 운동이 좋습니다.`,
+    love: `애정운 — ${isMale ? '남성' : '여성'}의 배우자성은 ${spouseStarKo}(${spouseElKo})입니다. ${gap} 기운을 보완할 때 인연이 안정되며, ${yearRel ? `${yearLabelKo} 관계(${yearRel})에서 오는 변동` : `${FORTUNE_YEAR}년의 흐름`}을 무리하게 밀지 말고 신뢰를 쌓는 데 집중하세요.`,
+    marriage: `결혼운 — 일지 ${dayDetail?.branch ?? ''}(${dayDetail?.branchSipsin ?? ''})가 배우자궁입니다. 서두르기보다 ${gap} 기운이 강해지는 시기와 대운 흐름을 보고 결정하면 안정적입니다.`,
+    wealth: `금전운 — ${strongest} 기운이 강해 ${strongTraitKo}의 성향이 재물 관리에도 나타납니다. ${gap} 기운을 보강하는 저축·지출 습관이 유리하며, 큰 지출은 충·형이 겹치는 달을 피해 결정하세요.`,
+    investment: `투자운 — ${gap} 기운 관련 자산·분야(${gapIndustryKo})를 참고하되, 레버리지와 집중 투자는 피하고 분산하세요.`,
+    startup: `창업운 — ${gap} 기운(${gapIndustryKo}) 분야가 원국 보완에 도움이 됩니다.${current ? ` 현재 대운 ${current.ganzi}의 흐름을 참고하고,` : ''} 충분한 검증 뒤에 시작하세요.`,
+    business: `사업운 — ${strongest} 기운이 강해 확장 욕심이 앞서기 쉬우니, ${gap} 기운의 절제로 속도를 조절하며 계약·정산을 꼼꼼히 챙기세요.`,
+    consumption: `소비운 — ${strongTraitKo} 성향으로 지출이 기울기 쉬우니, ${gap} 기운의 색(${gapLuckyKo.colors.join(', ')})·방향(${gapLuckyKo.directions[0]})을 활용한 절제와 예산 기록이 도움이 됩니다.`,
+    academic: `학업운 — 월령 「${monthRel}」${monthDetail ? `과 월간 ${monthDetail.stemSipsin}` : ''} 흐름상 꾸준한 반복 학습이 유효합니다. ${gap} 기운을 보완하는 학습 환경을 활용하세요.`,
+    luckyColors: gapLuckyKo.colors,
+    luckyNumbers: gapLuckyKo.numbers,
+    luckyDirections: gapLuckyKo.directions,
+    goodHabits: [
+      '일정한 취침·기상 시간 지키기',
+      `${gap} 기운을 보완하는 색(${gapLuckyKo.colors.join(', ')})·방향(${gapLuckyKo.directions[0]}) 활용하기`,
+      '큰 지출·계약은 하루 두고 결정하기',
+      '주 3회 가벼운 유산소 운동',
+      '배운 것과 계획을 글로 기록하기',
+    ],
+    badHabits: [
+      '충동적 소비와 과한 지출',
+      '늦은 밤 음주·야식',
+      '감정이 앞선 즉답',
+      '확인 없는 도장·계약',
+      '미루고 쌓아 두는 습관',
+    ],
+    advice: `${FORTUNE_YEAR}년 핵심 조언 — 1) ${gap} 기운을 보완하는 분야·습관(${gapTraitKo})을 선택할 것, 2) 충·형·파·해가 겹치는 시기에는 큰 결정을 미루고 확인을 거칠 것, 3) ${current ? `현재 대운 ${current.ganzi}(${current.stemSipsin})` : '현재 대운'}의 십신 특성을 이해하고 무리한 확장보다 실속을 챙길 것.`,
+  };
+}
+
+const STRING_FIELDS: Array<keyof FortuneResult> = [
+  'overall', 'employment', 'workplace', 'jobChange', 'relationships', 'health', 'love',
+  'marriage', 'wealth', 'investment', 'startup', 'business', 'consumption', 'academic', 'advice',
+];
+
+const ARRAY_FIELDS: Array<keyof FortuneResult> = [
+  'luckyColors', 'luckyNumbers', 'luckyDirections', 'goodHabits', 'badHabits',
+];
+
+/** AI가 일부 필드를 빠뜨렸을 때 fallback 값으로 빈칸을 메워 FortuneResult 형식을 보장한다. */
+export function ensureFortuneResult(
+  parsed: Partial<FortuneResult> | null | undefined,
+  fallback: FortuneResult
+): FortuneResult {
+  const result: FortuneResult = { ...fallback };
+  if (!parsed || typeof parsed !== 'object') return result;
+  const record = parsed as Record<string, unknown>;
+  for (const key of STRING_FIELDS) {
+    const value = record[key];
+    if (typeof value === 'string' && value.trim().length > 0) {
+      (result as unknown as Record<string, unknown>)[key] = value;
+    }
+  }
+  for (const key of ARRAY_FIELDS) {
+    const value = record[key];
+    if (Array.isArray(value)) {
+      const cleaned = value.filter((v): v is string => typeof v === 'string' && v.trim().length > 0);
+      if (cleaned.length > 0) (result as unknown as Record<string, unknown>)[key] = cleaned;
+    }
+  }
+  return result;
+}
+
 export async function interpretSaju(
   pillars: SajuPillars,
   gender: string,
@@ -374,16 +638,16 @@ export async function interpretSaju(
       ],
       temperature: 0.7,
       max_tokens: 5000,
-      response_format: { type: 'json_object' }
-    });
+      response_format: { type: 'json_object' },
+    }, { timeout: 50000 });
 
     const result = completion.choices[0].message.content;
     if (!result) {
       throw new Error(language === 'en' ? 'Empty response from ChatGPT.' : 'ChatGPT 응답이 비어있습니다.');
     }
 
-    const parsed = JSON.parse(result) as FortuneResult;
-    return parsed;
+    const parsed = JSON.parse(result) as Partial<FortuneResult>;
+    return ensureFortuneResult(parsed, buildFallbackFortune(pillars, gender, language, enriched));
   } catch (error) {
     console.error('Error interpreting Saju:', error);
     if (error instanceof SyntaxError) {

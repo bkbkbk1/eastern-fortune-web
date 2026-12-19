@@ -1,8 +1,57 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createChart, getDaxianList, calculateLiunian } from '@orrery/core/ziwei';
-import type { ZiweiChart } from '@orrery/core/types';
+import type { ZiweiChart, ZiweiPalace, ZiweiStar } from '@orrery/core/types';
 import OpenAI from 'openai';
 import { FORTUNE_YEAR } from '@/lib/fortune-year';
+
+export const maxDuration = 60;
+
+type DaxianList = ReturnType<typeof getDaxianList>;
+type LiunianInfo = ReturnType<typeof calculateLiunian>;
+
+function palaceStars(palace: ZiweiPalace | undefined, language: string): string {
+  if (!palace || palace.stars.length === 0) {
+    return language === 'en' ? '(empty palace — read with the opposite/trine palaces)' : '(공궁 — 대궁·삼방사정 참고)';
+  }
+  return palace.stars
+    .map(starLabel)
+    .join(', ');
+}
+
+/**
+ * OpenAI 호출이 실패해도 @orrery/core로 이미 계산된 명반 데이터만으로
+ * 화면이 깨지지 않게 번호 섹션 형식의 기본 해석을 만든다.
+ */
+function buildZiweiFallback(
+  chart: ZiweiChart,
+  daxianList: DaxianList,
+  liunian: LiunianInfo,
+  language: string
+): string {
+  const ming = chart.palaces['命宮'];
+  const wealth = chart.palaces['財帛'];
+  const career = chart.palaces['官祿'];
+  const spouse = chart.palaces['夫妻'];
+  const currentYear = FORTUNE_YEAR;
+  const currentAge = currentYear - chart.solarYear;
+  const currentDaxian = daxianList.find((d, i) => {
+    const next = daxianList[i + 1];
+    const endAge = next ? next.ageStart : 999;
+    return currentAge >= d.ageStart && currentAge < endAge;
+  });
+  const siHuaText = Object.entries(liunian.siHua)
+    .map(([star, hua]) => `${star}${hua}`)
+    .join(', ');
+  const siHuaPalaces = Object.entries(liunian.siHuaPalaces)
+    .map(([hua, palace]) => `${hua}→${palace}`)
+    .join(', ');
+
+  if (language === 'en') {
+    return `1. Overall chart pattern (basic reading from chart data)\n${chart.yearGan}${chart.yearZhi} year chart, ${chart.wuXingJu.name} (bureau ${chart.wuXingJu.number}), Life Palace branch ${chart.mingGongZhi}, Body Palace branch ${chart.shenGongZhi}. Stars in the Life Palace: ${palaceStars(ming, 'en')}. This is a fallback reading because the AI interpretation is temporarily unavailable.\n2. Life Palace (命宮) and Wealth Palace (財帛宮) — personality and money\n- Life Palace [${ming?.ganZhi ?? ''}]: ${palaceStars(ming, 'en')}\n- Wealth Palace [${wealth?.ganZhi ?? ''}]: ${palaceStars(wealth, 'en')}\n3. Career Palace (官祿宮) — work and business\n- Career Palace [${career?.ganZhi ?? ''}]: ${palaceStars(career, 'en')}\n4. Spouse Palace (夫妻宮) — love and relationships\n- Spouse Palace [${spouse?.ganZhi ?? ''}]: ${palaceStars(spouse, 'en')}\n5. ${currentYear} annual fortune summary\n- Annual Life Palace: ${liunian.mingGongZhi} (natal ${liunian.natalPalaceAtMing} palace)\n- Annual transformations: ${siHuaText}\n- Transformation palaces: ${siHuaPalaces}\n- Current Major Period: ${currentDaxian ? `${currentDaxian.ganZhi} (ages ${currentDaxian.ageStart}-${currentDaxian.ageEnd}, ${currentDaxian.palaceName})` : 'n/a'}\n6. Three key pieces of advice\n• Read the Life and Body Palace stars first and keep the main strength of the chart.\n• In ${currentYear}, watch where 化祿 (${liunian.siHuaPalaces['化祿'] ?? '-'}) and 化忌 (${liunian.siHuaPalaces['化忌'] ?? '-'}) fall and manage that area.\n• Use the current Major Period stars to choose practical action this year.`;
+  }
+
+  return `1. 명반 전체 특징 (기본 풀이)\n${chart.yearGan}${chart.yearZhi}년생, ${chart.wuXingJu.name}(${chart.wuXingJu.number}국), 명궁 ${chart.mingGongZhi}, 신궁 ${chart.shenGongZhi}의 명반입니다. 명궁에는 ${palaceStars(ming, 'ko')} 성요가 자리합니다. ※ AI 상세 해석 대신 명반 데이터로 정리한 기본 풀이입니다.\n2. 명궁(命宮) 및 재백궁(財帛宮) 분석 — 성격과 재물운\n- 명궁[${ming?.ganZhi ?? ''}]: ${palaceStars(ming, 'ko')}\n- 재백궁[${wealth?.ganZhi ?? ''}]: ${palaceStars(wealth, 'ko')}\n3. 관록궁(官祿宮) 분석 — 직업/사업운\n- 관록궁[${career?.ganZhi ?? ''}]: ${palaceStars(career, 'ko')}\n4. 부처궁(夫妻宮) 분석 — 연애/인간관계운\n- 부처궁[${spouse?.ganZhi ?? ''}]: ${palaceStars(spouse, 'ko')}\n5. ${currentYear}년 정미년 유년 운세 종합 분석\n- 유년 명궁: ${liunian.mingGongZhi} (원국 ${liunian.natalPalaceAtMing}궁)\n- 유년 사화: ${siHuaText}\n- 사화 궁위: ${siHuaPalaces}\n- 현재 대한: ${currentDaxian ? `${currentDaxian.ganZhi}(${currentDaxian.ageStart}~${currentDaxian.ageEnd}세, ${currentDaxian.palaceName}궁, 주요 성 ${currentDaxian.mainStars.join(', ') || '없음'})` : '산출 정보 없음'}\n6. 핵심 조언 3가지\n• 명궁·신궁의 성요를 먼저 살피고 원국의 강점을 그대로 살리세요.\n• ${currentYear}년에는 화록(${liunian.siHuaPalaces['化祿'] ?? '-'})과 화기(${liunian.siHuaPalaces['化忌'] ?? '-'})가 들어오는 자리를 기준으로 기회와 주의점을 나누어 보세요.\n• 현재 대한의 주요 성(${currentDaxian?.mainStars.join(', ') || '없음'})의 특성을 이번 해 행동에 반영하세요.`;
+}
 
 const openaiClient = () => {
   const apiKey = process.env.OPENAI_API_KEY;
@@ -10,13 +59,16 @@ const openaiClient = () => {
   return new OpenAI({ apiKey });
 };
 
+function starLabel(star: ZiweiStar): string {
+  const bits = [star.brightness, star.siHua].filter(Boolean).join('/');
+  return bits ? `${star.name}(${bits})` : star.name;
+}
+
 function formatPalacesForGPT(chart: ZiweiChart): string {
   const palaceEntries = Object.entries(chart.palaces);
   return palaceEntries
     .map(([, p]) => {
-      const stars = p.stars
-        .map((s) => `${s.name}(${s.brightness}${s.siHua ? '/' + s.siHua : ''})`)
-        .join(', ');
+      const stars = p.stars.map(starLabel).join(', ');
       return `  ${p.name}궁[${p.ganZhi}]: ${stars || '(공궁)'}`;
     })
     .join('\n');
@@ -123,7 +175,7 @@ ${currentDaxian ? `**현재 대한(大限):** ${currentDaxian.ganZhi} (${current
     ],
     temperature: 0.7,
     max_tokens: 3500,
-  });
+  }, { timeout: 45000 });
 
   return completion.choices[0].message.content || '';
 }
@@ -163,9 +215,21 @@ export async function POST(req: NextRequest) {
     const genderLabel =
       language === 'en' ? (isMale ? 'Male' : 'Female') : isMale ? '남성' : '여성';
 
-    const interpretation = await interpretZiwei(chart, genderLabel, language);
+    let interpretation: string;
+    let fallback = false;
+    try {
+      interpretation = await interpretZiwei(chart, genderLabel, language);
+      if (!interpretation.trim()) {
+        interpretation = buildZiweiFallback(chart, daxianList, liunian, language);
+        fallback = true;
+      }
+    } catch (error) {
+      console.error('AI ziwei interpretation failed — using deterministic fallback:', error);
+      interpretation = buildZiweiFallback(chart, daxianList, liunian, language);
+      fallback = true;
+    }
 
-    return NextResponse.json({ chart, daxianList, liunian, interpretation });
+    return NextResponse.json({ chart, daxianList, liunian, interpretation, fallback });
   } catch (error) {
     console.error('Ziwei calculation error:', error);
     return NextResponse.json(

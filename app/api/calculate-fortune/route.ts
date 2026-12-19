@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { calculateSajuEnriched } from '@/lib/saju-calculator';
-import { interpretSaju } from '@/lib/chatgpt-interpreter';
+import { buildFallbackFortune, interpretSaju } from '@/lib/chatgpt-interpreter';
 import { FORTUNE_YEAR } from '@/lib/fortune-year';
+
+export const maxDuration = 60;
 
 export async function POST(req: NextRequest) {
   try {
@@ -27,7 +29,15 @@ export async function POST(req: NextRequest) {
       ? (gender === 'male' ? 'Male' : 'Female')
       : (gender === 'male' ? '남성' : '여성');
 
-    const fortune = await interpretSaju(enriched.pillars, genderLabel, language, enriched);
+    let fortune;
+    let fallback = false;
+    try {
+      fortune = await interpretSaju(enriched.pillars, genderLabel, language, enriched);
+    } catch (error) {
+      console.error('AI fortune interpretation failed — using deterministic fallback:', error);
+      fortune = buildFallbackFortune(enriched.pillars, genderLabel, language, enriched);
+      fallback = true;
+    }
 
     return NextResponse.json({
       pillars: enriched.pillars,
@@ -36,7 +46,8 @@ export async function POST(req: NextRequest) {
       relations: enriched.relations,
       fortuneYear: { year: FORTUNE_YEAR, ganzi: enriched.fortuneYearGanzi, label: enriched.fortuneYearLabel },
       daewoon: enriched.daewoon,
-      fortune
+      fortune,
+      fallback
     });
   } catch (error) {
     console.error('Fortune calculation error:', error);
