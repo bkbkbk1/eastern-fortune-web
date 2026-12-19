@@ -85,7 +85,7 @@ function ZiweiBoard({ chart, mingGongLabel, wuXingJuLabel }: { chart: ZiweiChart
   }
 
   return (
-    <div className="grid grid-cols-4 gap-1 relative">
+    <div className="grid grid-cols-4 gap-1 relative min-w-[560px]">
       {gridPositions.map(([r, c, zhi]) => {
         if ((r === 1 && c === 1) || (r === 1 && c === 2) || (r === 2 && c === 1) || (r === 2 && c === 2)) {
           return null;
@@ -237,20 +237,20 @@ export default function ZiweiPage() {
   const interpretationParts = result ? splitInterpretation(result.interpretation) : null;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-700 to-purple-800 px-4 py-10">
-      <LanguageToggle />
-
-      <div className="mx-auto flex w-full max-w-2xl flex-col items-center gap-6">
+    <div className="min-h-screen bg-gradient-to-br from-indigo-700 to-purple-800 px-2 py-6 sm:px-4 sm:py-10">
+      <div className="mx-auto flex w-full max-w-2xl flex-col items-center gap-4 sm:gap-6">
       {loading && (
-        <div className="w-full bg-white rounded-3xl shadow-2xl p-8 text-center">
+        <div className="w-full bg-white rounded-2xl sm:rounded-3xl shadow-2xl px-4 py-6 sm:p-8 text-center overflow-x-hidden">
+          <LanguageToggle className="mb-4" />
           <div className="inline-block animate-spin rounded-full h-20 w-20 border-8 border-purple-200 border-t-purple-600 mb-6"></div>
-          <p className="text-xl font-bold text-gray-800 animate-pulse">{ziwei.labels.loading}</p>
+          <p className="text-base sm:text-xl font-bold text-gray-800 animate-pulse leading-relaxed text-balance">{ziwei.labels.loading}</p>
           <p className="text-sm text-gray-500 mt-3">{language === 'en' ? 'Usually takes 20-30 seconds' : '보통 20~30초 정도 소요됩니다'}</p>
         </div>
       )}
 
       {!loading && (
-        <div className="w-full bg-white rounded-3xl shadow-2xl p-8">
+        <div className="w-full bg-white rounded-2xl sm:rounded-3xl shadow-2xl px-4 py-6 sm:p-8 overflow-x-hidden">
+          <LanguageToggle className="mb-4" />
           <div className="flex flex-wrap justify-between items-center gap-2 mb-2 text-xs">
             <a href="/" className="text-gray-400 hover:text-purple-600 transition-colors">{ziwei.labels.backHome}</a>
             <span className="flex flex-wrap items-center gap-3">
@@ -262,8 +262,8 @@ export default function ZiweiPage() {
           {/* Step 1: Birth Date */}
           {step === 1 && (
             <div className="text-center">
-              <h1 className="text-3xl font-bold text-gray-800 mb-2">{ziwei.labels.title}</h1>
-              <p className="text-gray-500 mb-8">{ziwei.labels.subtitle}</p>
+              <h1 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-2 leading-tight tracking-tight text-balance">{ziwei.labels.title}</h1>
+              <p className="text-[15px] sm:text-base leading-relaxed text-gray-500 mb-6 sm:mb-8">{ziwei.labels.subtitle}</p>
               <div className="max-w-md mx-auto mb-8">
                 <label className="block text-left text-gray-700 font-medium mb-2">{ziwei.labels.birthDate.label}</label>
                 <input
@@ -272,7 +272,7 @@ export default function ZiweiPage() {
                   value={birthDate}
                   onChange={(e) => setBirthDate(e.target.value.replace(/\D/g, '').slice(0, 8))}
                   placeholder={ziwei.labels.birthDate.placeholder}
-                  className="w-full px-6 py-4 text-xl text-center border-2 border-purple-300 rounded-2xl focus:outline-none focus:border-purple-600 font-semibold text-gray-900"
+                  className="w-full px-4 sm:px-6 py-4 text-lg sm:text-xl text-center border-2 border-purple-300 rounded-2xl focus:outline-none focus:border-purple-600 font-semibold text-gray-900"
                   maxLength={8}
                 />
                 <p className="text-sm text-gray-500 mt-2">{ziwei.labels.birthDate.helper}</p>
@@ -280,7 +280,7 @@ export default function ZiweiPage() {
               <button
                 onClick={() => setStep(2)}
                 disabled={birthDate.length !== 8}
-                className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold px-12 py-4 rounded-full hover:shadow-lg transition-all disabled:opacity-50"
+                className="w-full sm:w-auto bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold px-8 sm:px-12 py-4 rounded-full hover:shadow-lg transition-all disabled:opacity-50"
               >
                 {ziwei.labels.buttons.next}
               </button>
@@ -290,25 +290,25 @@ export default function ZiweiPage() {
           {/* Step 2: Birth Time */}
           {step === 2 && (
             <div className="text-center">
-              <h2 className="text-2xl font-bold text-gray-800 mb-6">{ziwei.labels.birthTime.label}</h2>
+              <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-6 leading-tight text-balance">{ziwei.labels.birthTime.label}</h2>
               <div className="max-w-sm mx-auto flex gap-4 mb-6">
                 <select value={birthHour} onChange={(e) => setBirthHour(e.target.value)}
-                  className="flex-1 px-4 py-4 text-xl border-2 border-purple-300 rounded-2xl focus:outline-none focus:border-purple-600 bg-white">
+                  className="flex-1 px-3 sm:px-4 py-4 text-base sm:text-xl border-2 border-purple-300 rounded-2xl focus:outline-none focus:border-purple-600 bg-white">
                   {Array.from({ length: 24 }, (_, i) => (
                     <option key={i} value={i.toString()}>{i.toString().padStart(2, '0')} {ziwei.labels.birthTime.hour}</option>
                   ))}
                 </select>
                 <select value={birthMinute} onChange={(e) => setBirthMinute(e.target.value)}
-                  className="flex-1 px-4 py-4 text-xl border-2 border-purple-300 rounded-2xl focus:outline-none focus:border-purple-600 bg-white">
+                  className="flex-1 px-3 sm:px-4 py-4 text-base sm:text-xl border-2 border-purple-300 rounded-2xl focus:outline-none focus:border-purple-600 bg-white">
                   {Array.from({ length: 60 }, (_, i) => (
                     <option key={i} value={i.toString()}>{i.toString().padStart(2, '0')} {ziwei.labels.birthTime.minute}</option>
                   ))}
                 </select>
               </div>
               <p className="text-sm text-gray-500 mb-8">{ziwei.labels.birthTime.helper}</p>
-              <div className="flex gap-4 justify-center">
-                <button onClick={() => setStep(1)} className="px-8 py-3 border-2 border-gray-300 rounded-full hover:border-purple-400 transition-all">{ziwei.labels.buttons.prev}</button>
-                <button onClick={() => setStep(3)} className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold px-12 py-3 rounded-full hover:shadow-lg transition-all">{ziwei.labels.buttons.next}</button>
+              <div className="flex flex-wrap gap-3 sm:gap-4 justify-center">
+                <button onClick={() => setStep(1)} className="px-6 sm:px-8 py-3 border-2 border-gray-300 rounded-full hover:border-purple-400 transition-all">{ziwei.labels.buttons.prev}</button>
+                <button onClick={() => setStep(3)} className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold px-8 sm:px-12 py-3 rounded-full hover:shadow-lg transition-all">{ziwei.labels.buttons.next}</button>
               </div>
             </div>
           )}
@@ -316,20 +316,20 @@ export default function ZiweiPage() {
           {/* Step 3: Gender */}
           {step === 3 && (
             <div className="text-center">
-              <h2 className="text-2xl font-bold text-gray-800 mb-6">{ziwei.labels.gender.title}</h2>
+              <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-6 leading-tight text-balance">{ziwei.labels.gender.title}</h2>
               <div className="grid grid-cols-2 gap-4 mb-8 max-w-sm mx-auto">
                 {(['male', 'female'] as const).map((g) => (
                   <button key={g} onClick={() => setGender(g)}
-                    className={`p-8 rounded-2xl border-2 transition-all ${gender === g ? 'border-purple-600 bg-purple-50' : 'border-gray-300 hover:border-purple-400'}`}>
+                    className={`p-4 sm:p-8 rounded-2xl border-2 transition-all ${gender === g ? 'border-purple-600 bg-purple-50' : 'border-gray-300 hover:border-purple-400'}`}>
                     <div className="text-5xl mb-2">{g === 'male' ? '👨' : '👩'}</div>
                     <div className="text-xl font-semibold">{g === 'male' ? ziwei.labels.gender.male : ziwei.labels.gender.female}</div>
                   </button>
                 ))}
               </div>
-              <div className="flex gap-4 justify-center">
-                <button onClick={() => setStep(2)} className="px-8 py-3 border-2 border-gray-300 rounded-full hover:border-purple-400 transition-all">{ziwei.labels.buttons.prev}</button>
+              <div className="flex flex-wrap gap-3 sm:gap-4 justify-center">
+                <button onClick={() => setStep(2)} className="px-6 sm:px-8 py-3 border-2 border-gray-300 rounded-full hover:border-purple-400 transition-all">{ziwei.labels.buttons.prev}</button>
                 <button onClick={handleCalculate} disabled={loading}
-                  className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold px-12 py-3 rounded-full hover:shadow-lg transition-all disabled:opacity-50">
+                  className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold px-8 sm:px-12 py-3 rounded-full hover:shadow-lg transition-all disabled:opacity-50">
                   {loading ? ziwei.labels.buttons.calculating : ziwei.labels.buttons.calculate}
                 </button>
               </div>
@@ -339,7 +339,7 @@ export default function ZiweiPage() {
           {/* Step 4: Preview + Payment */}
           {step === 4 && result && !paid && (
             <div>
-              <h2 className="text-2xl font-bold text-gray-800 mb-4 text-center">{ziwei.preview.title}</h2>
+              <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-4 text-center leading-tight text-balance">{ziwei.preview.title}</h2>
 
               {/* Star chart - FREE */}
               <div className="mb-6 overflow-x-auto">
@@ -394,9 +394,9 @@ export default function ZiweiPage() {
 
               {/* AI reading - summary FREE */}
               {interpretationParts && (
-                <div className="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-2xl p-6 mb-4">
+                <div className="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-2xl p-4 sm:p-6 mb-4">
                   <h3 className="text-lg font-bold text-gray-800 mb-3">⭐ {ziwei.preview.summaryTitle}</h3>
-                  <div className="text-gray-700 whitespace-pre-line leading-relaxed text-sm">
+                  <div className="text-[15px] sm:text-base text-gray-700 whitespace-pre-line leading-relaxed">
                     {interpretationParts.summary}
                   </div>
                 </div>
@@ -405,7 +405,7 @@ export default function ZiweiPage() {
               {/* AI reading - details LOCKED */}
               {interpretationParts && interpretationParts.details && (
                 <div className="relative mb-6">
-                  <div className="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-2xl p-6">
+                  <div className="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-2xl p-4 sm:p-6">
                     <div className="text-gray-700 whitespace-pre-line leading-relaxed text-sm line-clamp-3">
                       {interpretationParts.details}
                     </div>
@@ -427,7 +427,7 @@ export default function ZiweiPage() {
                     ))}
                   </div>
                   <div className="absolute inset-0 flex items-center justify-center" style={{ top: '40%' }}>
-                    <div className="bg-white/90 backdrop-blur-sm rounded-2xl p-6 shadow-lg text-center">
+                    <div className="bg-white/90 backdrop-blur-sm rounded-2xl p-4 sm:p-6 shadow-lg text-center">
                       <div className="text-4xl mb-2">🔒</div>
                       <p className="text-lg font-bold text-gray-800">
                         {isNative ? ziwei.preview.locked : (language === 'en' ? 'The full 12-palace reading is ready' : '12궁 상세 해석이 준비되어 있습니다')}
@@ -517,7 +517,7 @@ export default function ZiweiPage() {
           {/* Step 5: Full Results */}
           {step === 5 && result && paid && (
             <div>
-              <h2 className="text-2xl font-bold text-gray-800 mb-4 text-center">{ziwei.labels.board}</h2>
+              <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-4 text-center leading-tight text-balance">{ziwei.labels.board}</h2>
 
               <div className="mb-6 overflow-x-auto">
                 <ZiweiBoard chart={result.chart} mingGongLabel={ziwei.labels.mingGong} wuXingJuLabel={ziwei.labels.wuXingJu} />
@@ -567,9 +567,9 @@ export default function ZiweiPage() {
                 <CoupangPartnersBanner />
               </div>
 
-              <div className="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-2xl p-6 mb-6">
+              <div className="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-2xl p-4 sm:p-6 mb-6">
                 <h3 className="text-lg font-bold text-gray-800 mb-3">⭐ {ziwei.labels.interpretation}</h3>
-                <div className="text-gray-700 whitespace-pre-line leading-relaxed text-sm">
+                <div className="text-[15px] sm:text-base text-gray-700 whitespace-pre-line leading-relaxed">
                   {result.interpretation}
                 </div>
               </div>

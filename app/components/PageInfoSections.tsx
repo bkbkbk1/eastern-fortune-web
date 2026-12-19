@@ -47,25 +47,25 @@ export default function PageInfoSections({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
 
-      <div className="rounded-3xl bg-white p-7 shadow-2xl md:p-10">
+      <div className="rounded-3xl bg-white p-4 shadow-2xl sm:p-7 md:p-10 overflow-x-hidden">
         <p className="text-xs font-semibold tracking-wide text-purple-600">
           {info.kicker}
         </p>
         <h2
           id={`${variant}-info-title`}
-          className="mt-2 text-2xl font-bold tracking-tight text-gray-900 md:text-3xl"
+          className="mt-2 text-xl sm:text-2xl font-bold tracking-tight text-gray-900 md:text-3xl leading-tight text-balance"
         >
           {info.title}
         </h2>
-        <p className="mt-4 text-[15px] leading-8 text-gray-700">{info.lead}</p>
+        <p className="mt-4 text-[15px] leading-relaxed text-gray-700 sm:text-base sm:leading-8">{info.lead}</p>
 
         {info.sections.map((section) => (
           <div key={section.heading} className="mt-9">
-            <h3 className="text-lg font-bold text-gray-900 md:text-xl">
+            <h3 className="text-base sm:text-lg font-bold text-gray-900 md:text-xl">
               {section.heading}
             </h3>
             {section.paragraphs.map((paragraph) => (
-              <p key={paragraph.slice(0, 24)} className="mt-3 text-[15px] leading-8 text-gray-700">
+              <p key={paragraph.slice(0, 24)} className="mt-3 text-[15px] leading-relaxed text-gray-700 sm:text-base sm:leading-8">
                 {paragraph}
               </p>
             ))}
@@ -74,7 +74,7 @@ export default function PageInfoSections({
                 {section.bullets.map((bullet) => (
                   <li
                     key={bullet.label}
-                    className="flex items-start gap-2.5 rounded-xl bg-gray-50 p-3.5 text-[15px] leading-7 text-gray-700"
+                    className="flex items-start gap-2.5 rounded-xl bg-gray-50 p-3 sm:p-3.5 text-[15px] leading-relaxed text-gray-700 sm:leading-7"
                   >
                     <span aria-hidden="true" className="mt-1 text-purple-500">
                       &#x2022;
@@ -91,13 +91,13 @@ export default function PageInfoSections({
           </div>
         ))}
 
-        <div className="mt-10 rounded-2xl border border-purple-100 bg-purple-50/70 p-6">
-          <h3 className="text-lg font-bold text-gray-900 md:text-xl">{info.faqTitle}</h3>
+        <div className="mt-10 rounded-2xl border border-purple-100 bg-purple-50/70 p-4 sm:p-6">
+          <h3 className="text-base sm:text-lg font-bold text-gray-900 md:text-xl">{info.faqTitle}</h3>
           <dl className="mt-4 space-y-4">
             {info.faq.map((item) => (
               <div key={item.q}>
                 <dt className="text-[15px] font-semibold text-gray-900">Q. {item.q}</dt>
-                <dd className="mt-1 text-[15px] leading-8 text-gray-700">{item.a}</dd>
+                <dd className="mt-1 text-[15px] leading-relaxed text-gray-700 sm:text-base sm:leading-8">{item.a}</dd>
               </div>
             ))}
           </dl>
@@ -105,13 +105,13 @@ export default function PageInfoSections({
 
         {related.length > 0 && (
           <div className="mt-9">
-            <h3 className="text-lg font-bold text-gray-900 md:text-xl">{info.relatedTitle}</h3>
+            <h3 className="text-base sm:text-lg font-bold text-gray-900 md:text-xl">{info.relatedTitle}</h3>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               {related.map((article) => (
                 <a
                   key={article.href}
                   href={article.href}
-                  className="rounded-xl border border-slate-200 bg-white p-4 transition-shadow hover:border-purple-300 hover:shadow-md"
+                  className="rounded-xl border border-slate-200 bg-white p-3.5 sm:p-4 transition-shadow hover:border-purple-300 hover:shadow-md"
                 >
                   <div className="flex items-center gap-2 text-xs font-semibold text-purple-700">
                     <span aria-hidden="true" className="text-base">
@@ -143,7 +143,7 @@ export default function PageInfoSections({
 
         {variant === 'fortune' && (
           <div className="mt-9">
-            <h3 className="text-lg font-bold text-gray-900 md:text-xl">
+            <h3 className="text-base sm:text-lg font-bold text-gray-900 md:text-xl">
               {language === 'ko'
                 ? '2027 정미년, 일간별 운세 10편'
                 : '2027 by day master (10 guides)'}

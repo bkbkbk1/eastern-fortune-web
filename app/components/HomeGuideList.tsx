@@ -17,7 +17,7 @@ export default function HomeGuideList() {
         <a
           key={article.href}
           href={article.href}
-          className="block rounded-xl border border-emerald-200 bg-white p-4 transition-shadow hover:border-emerald-400 hover:shadow-md"
+          className="block rounded-xl border border-emerald-200 bg-white p-3.5 sm:p-4 transition-shadow hover:border-emerald-400 hover:shadow-md"
         >
           <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700">
             <span aria-hidden="true" className="text-base">
@@ -25,10 +25,10 @@ export default function HomeGuideList() {
             </span>
             <span>{article.tag[language]}</span>
           </div>
-          <p className="mt-1 text-[15px] font-semibold text-gray-900">
+          <p className="mt-1 text-[15px] sm:text-base font-semibold leading-snug text-gray-900">
             {article.title[language]}
           </p>
-          <p className="mt-1 text-sm leading-6 text-gray-600">{article.summary[language]}</p>
+          <p className="mt-1 text-sm sm:text-[15px] leading-relaxed text-gray-600">{article.summary[language]}</p>
         </a>
       ))}
     </div>

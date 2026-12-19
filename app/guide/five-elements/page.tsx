@@ -131,7 +131,7 @@ const cycles = [
 
 export default function FiveElementsPage() {
   return (
-    <main className="mx-auto max-w-3xl px-5 py-10">
+    <main className="mx-auto max-w-3xl px-4 py-6 sm:px-5 sm:py-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
@@ -148,16 +148,16 @@ export default function FiveElementsPage() {
         <span aria-hidden="true">/</span> <span className="text-slate-600">오행과 용신</span>
       </nav>
 
-      <article className="rounded-2xl border border-slate-200 bg-white p-6 md:p-9">
+      <article className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 md:p-9 overflow-x-hidden">
         <p className="text-xs font-semibold tracking-wide text-purple-600">기초 이론</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
+        <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 leading-tight text-balance sm:text-3xl">
           오행(五行) 상생·상극과 용신 이해하기
         </h1>
         <p className="mt-3 text-sm text-slate-400">2026년 11월 24일 · 읽는 시간 약 8분</p>
 
-        <div className="mt-6 space-y-8 text-[15px] leading-8 text-slate-700">
+        <div className="mt-6 space-y-8 text-[15px] leading-relaxed text-slate-700 sm:text-base sm:leading-8">
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">
               오행은 물질이 아니라 움직임이다
             </h2>
             <p>
@@ -211,7 +211,7 @@ export default function FiveElementsPage() {
 
           {cycles.map((cycle) => (
             <section key={cycle.title}>
-              <h2 className="mb-2 text-xl font-bold text-slate-900">{cycle.title}</h2>
+              <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">{cycle.title}</h2>
               <div className="mb-3 flex flex-wrap gap-2">
                 {cycle.items.map((item) => (
                   <span
@@ -227,7 +227,7 @@ export default function FiveElementsPage() {
           ))}
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">
               상생 속에도 상극이 있다
             </h2>
             <p>
@@ -241,7 +241,7 @@ export default function FiveElementsPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">
               왕상휴수사: 계절이 힘을 정한다
             </h2>
             <p>
@@ -261,7 +261,7 @@ export default function FiveElementsPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">
               넘치면 병, 모자라도 병
             </h2>
             <p>
@@ -281,7 +281,7 @@ export default function FiveElementsPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">
               용신: 사주의 병을 다스리는 한 글자
             </h2>
             <p>
@@ -336,7 +336,7 @@ export default function FiveElementsPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">
               부족한 오행을 채우는 현실적인 방법
             </h2>
             <p>
@@ -374,7 +374,7 @@ export default function FiveElementsPage() {
         </div>
       </article>
 
-      <section className="mt-8 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 p-7 text-center text-white">
+      <section className="mt-8 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 p-5 text-center text-white sm:p-7">
         <h2 className="text-xl font-bold">내 사주의 오행 분포 보기</h2>
         <p className="mt-2 text-sm text-purple-50">
           생년월일시를 입력하면 목·화·토·금·수의 분포와 부족한 기운을 계산해 무료로 보여

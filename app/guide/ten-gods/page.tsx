@@ -119,7 +119,7 @@ const tenGods = [
 
 export default function TenGodsPage() {
   return (
-    <main className="mx-auto max-w-3xl px-5 py-10">
+    <main className="mx-auto max-w-3xl px-4 py-6 sm:px-5 sm:py-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
@@ -136,16 +136,16 @@ export default function TenGodsPage() {
         <span aria-hidden="true">/</span> <span className="text-slate-600">십성(十神)</span>
       </nav>
 
-      <article className="rounded-2xl border border-slate-200 bg-white p-6 md:p-9">
+      <article className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 md:p-9 overflow-x-hidden">
         <p className="text-xs font-semibold tracking-wide text-purple-600">기초 이론</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
+        <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 leading-tight text-balance sm:text-3xl">
           사주 십성(十神) 완벽 정리
         </h1>
         <p className="mt-3 text-sm text-slate-400">2026년 11월 24일 · 읽는 시간 약 8분</p>
 
-        <div className="mt-6 space-y-8 text-[15px] leading-8 text-slate-700">
+        <div className="mt-6 space-y-8 text-[15px] leading-relaxed text-slate-700 sm:text-base sm:leading-8">
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">
               십성은 어떻게 열 가지가 되는가
             </h2>
             <p>
@@ -164,8 +164,8 @@ export default function TenGodsPage() {
               따라 정반대로 작동합니다.
             </p>
 
-            <div className="mt-4 overflow-hidden rounded-xl border border-slate-200">
-              <table className="w-full border-collapse text-left text-sm">
+            <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200">
+              <table className="w-full min-w-[560px] border-collapse text-left text-sm">
                 <thead className="bg-slate-50 text-slate-600">
                   <tr>
                     <th className="px-4 py-2 font-semibold">관계</th>
@@ -190,14 +190,14 @@ export default function TenGodsPage() {
 
           {tenGods.map((god) => (
             <section key={god.title}>
-              <h2 className="mb-1 text-xl font-bold text-slate-900">{god.title}</h2>
+              <h2 className="mb-1 text-lg font-bold text-slate-900 sm:text-xl">{god.title}</h2>
               <p className="mb-2 text-xs font-semibold text-purple-600">{god.tone}</p>
               <p>{god.body}</p>
             </section>
           ))}
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">
               십성은 따로 보지 않고 이어서 본다
             </h2>
             <p>
@@ -257,7 +257,7 @@ export default function TenGodsPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">
               강약을 먼저 판단해야 십성이 산다
             </h2>
             <p>
@@ -277,7 +277,7 @@ export default function TenGodsPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">자주 하는 오해 세 가지</h2>
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">자주 하는 오해 세 가지</h2>
             <ul className="ml-1 space-y-3">
               <li className="flex gap-2">
                 <span aria-hidden="true" className="text-purple-500">
@@ -313,7 +313,7 @@ export default function TenGodsPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">정리</h2>
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">정리</h2>
             <p>
               십성은 사람을 재단하는 라벨이 아니라, 나와 세상이 주고받는 다섯 가지 방향에 이름을
               붙인 것입니다. 내 사주에서 어느 십성이 강하고 어느 통로가 막혀 있는지 알면, 무엇을
@@ -345,7 +345,7 @@ export default function TenGodsPage() {
         </div>
       </article>
 
-      <section className="mt-8 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 p-7 text-center text-white">
+      <section className="mt-8 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 p-5 text-center text-white sm:p-7">
         <h2 className="text-xl font-bold">내 사주의 십성 구성 보기</h2>
         <p className="mt-2 text-sm text-purple-50">
           생년월일시를 입력하면 여덟 글자의 십성 배치와 오행 분포를 계산해 무료로 보여 드립니다.

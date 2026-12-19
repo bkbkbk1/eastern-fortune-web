@@ -145,7 +145,7 @@ const zodiacSections = [
 
 export default function Zodiac2027Page() {
   return (
-    <main className="mx-auto max-w-3xl px-5 py-10">
+    <main className="mx-auto max-w-3xl px-4 py-6 sm:px-5 sm:py-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
@@ -162,16 +162,16 @@ export default function Zodiac2027Page() {
         <span aria-hidden="true">/</span> <span className="text-slate-600">12띠별 운세</span>
       </nav>
 
-      <article className="rounded-2xl border border-slate-200 bg-white p-6 md:p-9">
+      <article className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 md:p-9 overflow-x-hidden">
         <p className="text-xs font-semibold tracking-wide text-purple-600">띠별 운세</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
+        <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 leading-tight text-balance sm:text-3xl">
           2027년 정미년 12띠별 운세 총정리
         </h1>
         <p className="mt-3 text-sm text-slate-400">2026년 11월 24일 · 읽는 시간 약 8분</p>
 
-        <div className="mt-6 space-y-8 text-[15px] leading-8 text-slate-700">
+        <div className="mt-6 space-y-8 text-[15px] leading-relaxed text-slate-700 sm:text-base sm:leading-8">
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">
               띠 운세를 읽는 두 가지 전제
             </h2>
             <p>
@@ -194,7 +194,7 @@ export default function Zodiac2027Page() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">
               정미년의 공통 배경: 데우고, 쌓고, 마무리한다
             </h2>
             <p>
@@ -207,8 +207,8 @@ export default function Zodiac2027Page() {
               챙겨야 합니다.
             </p>
 
-            <div className="mt-4 overflow-hidden rounded-xl border border-slate-200">
-              <table className="w-full border-collapse text-left text-sm">
+            <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200">
+              <table className="w-full min-w-[560px] border-collapse text-left text-sm">
                 <thead className="bg-slate-50 text-slate-600">
                   <tr>
                     <th className="px-4 py-2 font-semibold">띠</th>
@@ -233,14 +233,14 @@ export default function Zodiac2027Page() {
 
           {zodiacSections.map((item) => (
             <section key={item.title}>
-              <h2 className="mb-1 text-xl font-bold text-slate-900">{item.title}</h2>
+              <h2 className="mb-1 text-lg font-bold text-slate-900 sm:text-xl">{item.title}</h2>
               <p className="mb-2 text-xs font-semibold text-purple-600">{item.relation}</p>
               <p>{item.body}</p>
             </section>
           ))}
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">
               띠운세를 내 사주에 얹는 순서
             </h2>
             <p>
@@ -283,7 +283,7 @@ export default function Zodiac2027Page() {
         </div>
       </article>
 
-      <section className="mt-8 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 p-7 text-center text-white">
+      <section className="mt-8 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 p-5 text-center text-white sm:p-7">
         <h2 className="text-xl font-bold">내 띠로 정미년 확인하기</h2>
         <p className="mt-2 text-sm text-purple-50">
           생년월일시를 입력하면 년지와 일간을 함께 계산해 2027년 흐름을 무료로 보여 드립니다.

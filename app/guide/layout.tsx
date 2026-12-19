@@ -51,7 +51,7 @@ export default function GuideLayout({
       <SiteHeader />
       {children}
       {/* 가이드 본문이 끝난 뒤, 푸터 위 광고 한 곳 */}
-      <div className="mx-auto max-w-3xl space-y-6 px-5 pb-10">
+      <div className="mx-auto max-w-3xl space-y-6 overflow-hidden px-4 pb-10 sm:px-5">
         <CoupangPartnersBanner />
         <KakaoAdFit />
       </div>

@@ -120,24 +120,23 @@ export default function FortunePage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-600 to-indigo-700 px-4 py-10">
-      <LanguageToggle />
-
-      <div className="mx-auto flex w-full max-w-2xl flex-col items-center gap-6">
+    <div className="min-h-screen bg-gradient-to-br from-purple-600 to-indigo-700 px-2 py-6 sm:px-4 sm:py-10">
+      <div className="mx-auto flex w-full max-w-2xl flex-col items-center gap-4 sm:gap-6">
       {/* Loading Screen */}
       {loading && (
-        <div className="w-full bg-white rounded-3xl shadow-2xl p-8 md:p-12">
+        <div className="w-full bg-white rounded-2xl sm:rounded-3xl shadow-2xl px-4 py-6 sm:p-8 md:p-12 overflow-x-hidden">
+          <LanguageToggle className="mb-4" />
           <div className="text-center">
             <div className="mb-8">
               <div className="inline-block animate-spin rounded-full h-24 w-24 border-8 border-purple-200 border-t-purple-600 mb-6"></div>
             </div>
 
-            <h2 className="text-3xl font-bold text-gray-800 mb-4">
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-4 leading-tight text-balance">
               {t.fortune.loading.title}
             </h2>
 
-            <div className="bg-gradient-to-r from-purple-100 to-indigo-100 rounded-2xl p-6 mb-6">
-              <p className="text-xl text-purple-700 font-semibold mb-4 animate-pulse">
+            <div className="bg-gradient-to-r from-purple-100 to-indigo-100 rounded-2xl p-4 sm:p-6 mb-6">
+              <p className="text-base sm:text-xl text-purple-700 font-semibold mb-4 animate-pulse leading-relaxed text-balance">
                 {loadingMessage}
               </p>
               <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
@@ -146,7 +145,7 @@ export default function FortunePage() {
               </div>
             </div>
 
-            <div className="space-y-3 text-left bg-purple-50 rounded-xl p-6">
+            <div className="space-y-3 text-left bg-purple-50 rounded-xl p-4 sm:p-6">
               {t.fortune.loading.features.map((feature: string, i: number) => (
                 <p key={i} className="text-sm text-gray-600 flex items-center gap-2">
                   <span className="text-green-500 text-lg">✓</span>
@@ -164,12 +163,13 @@ export default function FortunePage() {
 
       {/* Main Content */}
       {!loading && (
-      <div className="w-full bg-white rounded-3xl shadow-2xl p-8 md:p-12">
+      <div className="w-full bg-white rounded-2xl sm:rounded-3xl shadow-2xl px-4 py-6 sm:p-8 md:p-12 overflow-x-hidden">
+        <LanguageToggle className="mb-4" />
         {/* Step 1: Birth Date */}
         {step === 1 && (
           <div className="text-center">
-            <h1 className="text-4xl font-bold text-gray-800 mb-4">{t.fortune.title}</h1>
-            <p className="text-xl text-gray-600 mb-3">{t.fortune.subtitle}</p>
+            <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold text-gray-800 mb-3 sm:mb-4 leading-tight tracking-tight text-balance">{t.fortune.title}</h1>
+            <p className="text-base sm:text-xl leading-relaxed text-gray-600 mb-3 text-balance">{t.fortune.subtitle}</p>
             <p className="mb-6 flex flex-wrap items-center justify-center gap-x-3 gap-y-2">
               <a href="/ziwei" className="text-sm text-violet-600 hover:text-violet-800 underline underline-offset-2 transition-colors">
                 {t.fortune.ziweiLink}
@@ -190,7 +190,7 @@ export default function FortunePage() {
                 value={birthDate}
                 onChange={(e) => setBirthDate(e.target.value.replace(/\D/g, '').slice(0, 8))}
                 placeholder={t.fortune.birthDate.placeholder}
-                className="w-full px-6 py-4 text-xl text-center text-gray-900 placeholder:text-gray-400 border-2 border-purple-300 rounded-2xl focus:outline-none focus:border-purple-600 font-semibold"
+                className="w-full px-4 sm:px-6 py-4 text-lg sm:text-xl text-center text-gray-900 placeholder:text-gray-400 border-2 border-purple-300 rounded-2xl focus:outline-none focus:border-purple-600 font-semibold"
                 maxLength={8}
               />
               <p className="text-sm text-gray-500 mt-2">{t.fortune.birthDate.helper}</p>
@@ -199,7 +199,7 @@ export default function FortunePage() {
             <button
               onClick={() => setStep(2)}
               disabled={birthDate.length !== 8}
-              className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-semibold px-12 py-4 rounded-full hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full sm:w-auto bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-semibold px-8 sm:px-12 py-4 rounded-full hover:shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {t.fortune.buttons.next}
             </button>
@@ -209,8 +209,8 @@ export default function FortunePage() {
         {/* Step 2: Birth Time */}
         {step === 2 && (
           <div className="text-center">
-            <h2 className="text-3xl font-bold text-gray-800 mb-4">{t.fortune.birthTime.title}</h2>
-            <p className="text-gray-600 mb-8">{t.fortune.birthTime.subtitle}</p>
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-4 leading-tight text-balance">{t.fortune.birthTime.title}</h2>
+            <p className="text-[15px] sm:text-base leading-relaxed text-gray-600 mb-6 sm:mb-8">{t.fortune.birthTime.subtitle}</p>
 
             <div className="max-w-md mx-auto mb-8">
               <label className="block text-left text-gray-700 font-medium mb-3">
@@ -252,16 +252,16 @@ export default function FortunePage() {
               </p>
             </div>
 
-            <div className="flex gap-4 justify-center">
+            <div className="flex flex-wrap gap-3 sm:gap-4 justify-center">
               <button
                 onClick={() => setStep(1)}
-                className="px-8 py-3 border-2 border-gray-300 rounded-full hover:border-purple-400 transition-all"
+                className="px-6 sm:px-8 py-3 border-2 border-gray-300 rounded-full hover:border-purple-400 transition-all"
               >
                 {t.fortune.buttons.prev}
               </button>
               <button
                 onClick={() => setStep(3)}
-                className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-semibold px-12 py-3 rounded-full hover:shadow-lg transition-all"
+                className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-semibold px-8 sm:px-12 py-3 rounded-full hover:shadow-lg transition-all"
               >
                 {t.fortune.buttons.next}
               </button>
@@ -272,13 +272,13 @@ export default function FortunePage() {
         {/* Step 3: Gender Selection */}
         {step === 3 && (
           <div className="text-center">
-            <h2 className="text-3xl font-bold text-gray-800 mb-4">{t.fortune.gender.title}</h2>
-            <p className="text-gray-600 mb-8">{t.fortune.gender.subtitle}</p>
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-4 leading-tight text-balance">{t.fortune.gender.title}</h2>
+            <p className="text-[15px] sm:text-base leading-relaxed text-gray-600 mb-6 sm:mb-8">{t.fortune.gender.subtitle}</p>
 
             <div className="grid grid-cols-2 gap-4 mb-8 max-w-md mx-auto">
               <button
                 onClick={() => setGender('male')}
-                className={`p-8 rounded-2xl border-2 transition-all ${
+                className={`p-4 sm:p-8 rounded-2xl border-2 transition-all ${
                   gender === 'male'
                     ? 'border-purple-600 bg-purple-50'
                     : 'border-gray-300 hover:border-purple-400'
@@ -290,7 +290,7 @@ export default function FortunePage() {
 
               <button
                 onClick={() => setGender('female')}
-                className={`p-8 rounded-2xl border-2 transition-all ${
+                className={`p-4 sm:p-8 rounded-2xl border-2 transition-all ${
                   gender === 'female'
                     ? 'border-purple-600 bg-purple-50'
                     : 'border-gray-300 hover:border-purple-400'
@@ -301,17 +301,17 @@ export default function FortunePage() {
               </button>
             </div>
 
-            <div className="flex gap-4 justify-center">
+            <div className="flex flex-wrap gap-3 sm:gap-4 justify-center">
               <button
                 onClick={() => setStep(2)}
-                className="px-8 py-3 border-2 border-gray-300 rounded-full hover:border-purple-400 transition-all"
+                className="px-6 sm:px-8 py-3 border-2 border-gray-300 rounded-full hover:border-purple-400 transition-all"
               >
                 {t.fortune.buttons.prev}
               </button>
               <button
                 onClick={handleCalculate}
                 disabled={loading}
-                className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-semibold px-12 py-3 rounded-full hover:shadow-lg transition-all disabled:opacity-50"
+                className="bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-semibold px-8 sm:px-12 py-3 rounded-full hover:shadow-lg transition-all disabled:opacity-50"
               >
                 {loading ? t.fortune.buttons.calculating : t.fortune.buttons.calculate}
               </button>
@@ -322,38 +322,38 @@ export default function FortunePage() {
         {/* Step 4: Free Preview + Payment */}
         {step === 4 && result && !paid && (
           <div>
-            <h2 className="text-3xl font-bold text-gray-800 mb-6 text-center">{t.fortune.preview.title}</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-6 text-center leading-tight text-balance">{t.fortune.preview.title}</h2>
 
             {/* Four Pillars - FREE */}
-            <div className="bg-gradient-to-r from-purple-100 to-indigo-100 rounded-2xl p-6 mb-6">
+            <div className="bg-gradient-to-r from-purple-100 to-indigo-100 rounded-2xl p-4 sm:p-6 mb-6">
               <h3 className="text-xl font-semibold text-gray-800 mb-4 text-center">{t.fortune.result.pillarsTitle}</h3>
-              <div className="grid grid-cols-4 gap-4">
+              <div className="grid grid-cols-4 gap-2 sm:gap-4">
                 <div className="text-center">
                   <div className="text-sm text-gray-600 mb-1">{t.fortune.result.year}</div>
-                  <div className="text-2xl font-bold text-purple-700">{result.pillars.year}</div>
+                  <div className="text-xl sm:text-2xl font-bold text-purple-700">{result.pillars.year}</div>
                 </div>
                 <div className="text-center">
                   <div className="text-sm text-gray-600 mb-1">{t.fortune.result.month}</div>
-                  <div className="text-2xl font-bold text-purple-700">{result.pillars.month}</div>
+                  <div className="text-xl sm:text-2xl font-bold text-purple-700">{result.pillars.month}</div>
                 </div>
                 <div className="text-center">
                   <div className="text-sm text-gray-600 mb-1">{t.fortune.result.day}</div>
-                  <div className="text-2xl font-bold text-purple-700">{result.pillars.day}</div>
+                  <div className="text-xl sm:text-2xl font-bold text-purple-700">{result.pillars.day}</div>
                 </div>
                 <div className="text-center">
                   <div className="text-sm text-gray-600 mb-1">{t.fortune.result.hour}</div>
-                  <div className="text-2xl font-bold text-purple-700">{result.pillars.hour}</div>
+                  <div className="text-xl sm:text-2xl font-bold text-purple-700">{result.pillars.hour}</div>
                 </div>
               </div>
             </div>
 
             {/* Overall Fortune - FREE (full) */}
-            <div className="bg-white border-2 border-purple-200 rounded-xl p-5 mb-4">
+            <div className="bg-white border-2 border-purple-200 rounded-xl p-4 sm:p-5 mb-4">
               <div className="flex items-center gap-2 mb-2">
                 <span className="text-2xl">✨</span>
-                <h4 className="text-lg font-semibold text-gray-800">{t.fortune.result.sections.overall}</h4>
+                <h4 className="text-base sm:text-lg font-semibold text-gray-800">{t.fortune.result.sections.overall}</h4>
               </div>
-              <p className="text-gray-700 whitespace-pre-line">{result.fortune.overall}</p>
+              <p className="text-[15px] sm:text-base text-gray-700 leading-relaxed whitespace-pre-line">{result.fortune.overall}</p>
             </div>
 
             {/* 쿠팡 파트너스 배너: 핵심 분석과 세부 운세 사이 (결과가 나온 화면에만) */}
@@ -367,12 +367,12 @@ export default function FortunePage() {
               { emoji: '💰', key: 'wealth' as const, title: t.fortune.result.sections.wealth, border: 'border-yellow-200' },
               { emoji: '💕', key: 'love' as const, title: t.fortune.result.sections.love, border: 'border-red-200' },
             ].map(({ emoji, key, title, border }) => (
-              <div key={key} className={`bg-white border-2 ${border} rounded-xl p-5 mb-3 relative`}>
+              <div key={key} className={`bg-white border-2 ${border} rounded-xl p-4 sm:p-5 mb-3 relative`}>
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-2xl">{emoji}</span>
-                  <h4 className="text-lg font-semibold text-gray-800">{title}</h4>
+                  <h4 className="text-base sm:text-lg font-semibold text-gray-800">{title}</h4>
                 </div>
-                <p className="text-gray-700 whitespace-pre-line line-clamp-2">{result.fortune[key]}</p>
+                <p className="text-[15px] sm:text-base text-gray-700 leading-relaxed whitespace-pre-line line-clamp-2">{result.fortune[key]}</p>
                 <div className="mt-2 bg-gradient-to-t from-white via-white/80 to-transparent h-6 -mt-4 relative z-10"></div>
                 <p className="text-purple-600 text-sm font-medium">
                   {isNative ? t.fortune.preview.readMore : t.fortune.preview.webReadMore}
@@ -381,9 +381,9 @@ export default function FortunePage() {
             ))}
 
             {/* Lucky Items - FREE */}
-            <div className="bg-gradient-to-r from-yellow-100 to-orange-100 rounded-xl p-5 mb-4">
+            <div className="bg-gradient-to-r from-yellow-100 to-orange-100 rounded-xl p-4 sm:p-5 mb-4">
               <h3 className="text-xl font-bold text-gray-800 mb-4 text-center">{t.fortune.result.sections.luckyItems}</h3>
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-3 gap-2 sm:gap-4">
                 <div className="text-center">
                   <div className="text-3xl mb-2">🎨</div>
                   <h4 className="font-semibold mb-1">{t.fortune.result.sections.luckyColor}</h4>
@@ -518,152 +518,152 @@ export default function FortunePage() {
         {/* Step 5: Full Results */}
         {step === 5 && result && paid && (
           <div>
-            <h2 className="text-3xl font-bold text-gray-800 mb-6 text-center">{t.fortune.result.title}</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-6 text-center leading-tight text-balance">{t.fortune.result.title}</h2>
 
             {/* Four Pillars */}
-            <div className="bg-gradient-to-r from-purple-100 to-indigo-100 rounded-2xl p-6 mb-6">
+            <div className="bg-gradient-to-r from-purple-100 to-indigo-100 rounded-2xl p-4 sm:p-6 mb-6">
               <h3 className="text-xl font-semibold text-gray-800 mb-4 text-center">{t.fortune.result.pillarsTitle}</h3>
-              <div className="grid grid-cols-4 gap-4">
+              <div className="grid grid-cols-4 gap-2 sm:gap-4">
                 <div className="text-center">
                   <div className="text-sm text-gray-600 mb-1">{t.fortune.result.year}</div>
-                  <div className="text-2xl font-bold text-purple-700">{result.pillars.year}</div>
+                  <div className="text-xl sm:text-2xl font-bold text-purple-700">{result.pillars.year}</div>
                 </div>
                 <div className="text-center">
                   <div className="text-sm text-gray-600 mb-1">{t.fortune.result.month}</div>
-                  <div className="text-2xl font-bold text-purple-700">{result.pillars.month}</div>
+                  <div className="text-xl sm:text-2xl font-bold text-purple-700">{result.pillars.month}</div>
                 </div>
                 <div className="text-center">
                   <div className="text-sm text-gray-600 mb-1">{t.fortune.result.day}</div>
-                  <div className="text-2xl font-bold text-purple-700">{result.pillars.day}</div>
+                  <div className="text-xl sm:text-2xl font-bold text-purple-700">{result.pillars.day}</div>
                 </div>
                 <div className="text-center">
                   <div className="text-sm text-gray-600 mb-1">{t.fortune.result.hour}</div>
-                  <div className="text-2xl font-bold text-purple-700">{result.pillars.hour}</div>
+                  <div className="text-xl sm:text-2xl font-bold text-purple-700">{result.pillars.hour}</div>
                 </div>
               </div>
             </div>
 
             {/* All fortune sections */}
             <div className="space-y-4 mb-8">
-              <div className="bg-white border-2 border-purple-200 rounded-xl p-5">
+              <div className="bg-white border-2 border-purple-200 rounded-xl p-4 sm:p-5">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-2xl">✨</span>
-                  <h4 className="text-lg font-semibold text-gray-800">{t.fortune.result.sections.overall}</h4>
+                  <h4 className="text-base sm:text-lg font-semibold text-gray-800">{t.fortune.result.sections.overall}</h4>
                 </div>
-                <p className="text-gray-700 whitespace-pre-line">{result.fortune.overall}</p>
+                <p className="text-[15px] sm:text-base text-gray-700 leading-relaxed whitespace-pre-line">{result.fortune.overall}</p>
               </div>
 
               {/* 쿠팡 파트너스 배너: 종합운과 세부 운세 사이 */}
               <CoupangPartnersBanner />
 
-              <div className="bg-white border-2 border-blue-200 rounded-xl p-5">
+              <div className="bg-white border-2 border-blue-200 rounded-xl p-4 sm:p-5">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-2xl">💼</span>
-                  <h4 className="text-lg font-semibold text-gray-800">{t.fortune.result.sections.employment}</h4>
+                  <h4 className="text-base sm:text-lg font-semibold text-gray-800">{t.fortune.result.sections.employment}</h4>
                 </div>
-                <p className="text-gray-700 whitespace-pre-line">{result.fortune.employment}</p>
+                <p className="text-[15px] sm:text-base text-gray-700 leading-relaxed whitespace-pre-line">{result.fortune.employment}</p>
               </div>
 
-              <div className="bg-white border-2 border-blue-200 rounded-xl p-5">
+              <div className="bg-white border-2 border-blue-200 rounded-xl p-4 sm:p-5">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-2xl">🏢</span>
-                  <h4 className="text-lg font-semibold text-gray-800">{t.fortune.result.sections.workplace}</h4>
+                  <h4 className="text-base sm:text-lg font-semibold text-gray-800">{t.fortune.result.sections.workplace}</h4>
                 </div>
-                <p className="text-gray-700 whitespace-pre-line">{result.fortune.workplace}</p>
+                <p className="text-[15px] sm:text-base text-gray-700 leading-relaxed whitespace-pre-line">{result.fortune.workplace}</p>
               </div>
 
-              <div className="bg-white border-2 border-blue-200 rounded-xl p-5">
+              <div className="bg-white border-2 border-blue-200 rounded-xl p-4 sm:p-5">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-2xl">🔄</span>
-                  <h4 className="text-lg font-semibold text-gray-800">{t.fortune.result.sections.jobChange}</h4>
+                  <h4 className="text-base sm:text-lg font-semibold text-gray-800">{t.fortune.result.sections.jobChange}</h4>
                 </div>
-                <p className="text-gray-700 whitespace-pre-line">{result.fortune.jobChange}</p>
+                <p className="text-[15px] sm:text-base text-gray-700 leading-relaxed whitespace-pre-line">{result.fortune.jobChange}</p>
               </div>
 
-              <div className="bg-white border-2 border-pink-200 rounded-xl p-5">
+              <div className="bg-white border-2 border-pink-200 rounded-xl p-4 sm:p-5">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-2xl">👥</span>
-                  <h4 className="text-lg font-semibold text-gray-800">{t.fortune.result.sections.relationships}</h4>
+                  <h4 className="text-base sm:text-lg font-semibold text-gray-800">{t.fortune.result.sections.relationships}</h4>
                 </div>
-                <p className="text-gray-700 whitespace-pre-line">{result.fortune.relationships}</p>
+                <p className="text-[15px] sm:text-base text-gray-700 leading-relaxed whitespace-pre-line">{result.fortune.relationships}</p>
               </div>
 
-              <div className="bg-white border-2 border-green-200 rounded-xl p-5">
+              <div className="bg-white border-2 border-green-200 rounded-xl p-4 sm:p-5">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-2xl">💚</span>
-                  <h4 className="text-lg font-semibold text-gray-800">{t.fortune.result.sections.health}</h4>
+                  <h4 className="text-base sm:text-lg font-semibold text-gray-800">{t.fortune.result.sections.health}</h4>
                 </div>
-                <p className="text-gray-700 whitespace-pre-line">{result.fortune.health}</p>
+                <p className="text-[15px] sm:text-base text-gray-700 leading-relaxed whitespace-pre-line">{result.fortune.health}</p>
               </div>
 
-              <div className="bg-white border-2 border-red-200 rounded-xl p-5">
+              <div className="bg-white border-2 border-red-200 rounded-xl p-4 sm:p-5">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-2xl">💕</span>
-                  <h4 className="text-lg font-semibold text-gray-800">{t.fortune.result.sections.love}</h4>
+                  <h4 className="text-base sm:text-lg font-semibold text-gray-800">{t.fortune.result.sections.love}</h4>
                 </div>
-                <p className="text-gray-700 whitespace-pre-line">{result.fortune.love}</p>
+                <p className="text-[15px] sm:text-base text-gray-700 leading-relaxed whitespace-pre-line">{result.fortune.love}</p>
               </div>
 
-              <div className="bg-white border-2 border-red-200 rounded-xl p-5">
+              <div className="bg-white border-2 border-red-200 rounded-xl p-4 sm:p-5">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-2xl">💑</span>
-                  <h4 className="text-lg font-semibold text-gray-800">{t.fortune.result.sections.marriage}</h4>
+                  <h4 className="text-base sm:text-lg font-semibold text-gray-800">{t.fortune.result.sections.marriage}</h4>
                 </div>
-                <p className="text-gray-700 whitespace-pre-line">{result.fortune.marriage}</p>
+                <p className="text-[15px] sm:text-base text-gray-700 leading-relaxed whitespace-pre-line">{result.fortune.marriage}</p>
               </div>
 
-              <div className="bg-white border-2 border-yellow-200 rounded-xl p-5">
+              <div className="bg-white border-2 border-yellow-200 rounded-xl p-4 sm:p-5">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-2xl">💰</span>
-                  <h4 className="text-lg font-semibold text-gray-800">{t.fortune.result.sections.wealth}</h4>
+                  <h4 className="text-base sm:text-lg font-semibold text-gray-800">{t.fortune.result.sections.wealth}</h4>
                 </div>
-                <p className="text-gray-700 whitespace-pre-line">{result.fortune.wealth}</p>
+                <p className="text-[15px] sm:text-base text-gray-700 leading-relaxed whitespace-pre-line">{result.fortune.wealth}</p>
               </div>
 
-              <div className="bg-white border-2 border-yellow-200 rounded-xl p-5">
+              <div className="bg-white border-2 border-yellow-200 rounded-xl p-4 sm:p-5">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-2xl">📈</span>
-                  <h4 className="text-lg font-semibold text-gray-800">{t.fortune.result.sections.investment}</h4>
+                  <h4 className="text-base sm:text-lg font-semibold text-gray-800">{t.fortune.result.sections.investment}</h4>
                 </div>
-                <p className="text-gray-700 whitespace-pre-line">{result.fortune.investment}</p>
+                <p className="text-[15px] sm:text-base text-gray-700 leading-relaxed whitespace-pre-line">{result.fortune.investment}</p>
               </div>
 
-              <div className="bg-white border-2 border-orange-200 rounded-xl p-5">
+              <div className="bg-white border-2 border-orange-200 rounded-xl p-4 sm:p-5">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-2xl">🚀</span>
-                  <h4 className="text-lg font-semibold text-gray-800">{t.fortune.result.sections.startup}</h4>
+                  <h4 className="text-base sm:text-lg font-semibold text-gray-800">{t.fortune.result.sections.startup}</h4>
                 </div>
-                <p className="text-gray-700 whitespace-pre-line">{result.fortune.startup}</p>
+                <p className="text-[15px] sm:text-base text-gray-700 leading-relaxed whitespace-pre-line">{result.fortune.startup}</p>
               </div>
 
-              <div className="bg-white border-2 border-orange-200 rounded-xl p-5">
+              <div className="bg-white border-2 border-orange-200 rounded-xl p-4 sm:p-5">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-2xl">📊</span>
-                  <h4 className="text-lg font-semibold text-gray-800">{t.fortune.result.sections.business}</h4>
+                  <h4 className="text-base sm:text-lg font-semibold text-gray-800">{t.fortune.result.sections.business}</h4>
                 </div>
-                <p className="text-gray-700 whitespace-pre-line">{result.fortune.business}</p>
+                <p className="text-[15px] sm:text-base text-gray-700 leading-relaxed whitespace-pre-line">{result.fortune.business}</p>
               </div>
 
-              <div className="bg-white border-2 border-purple-200 rounded-xl p-5">
+              <div className="bg-white border-2 border-purple-200 rounded-xl p-4 sm:p-5">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-2xl">🛍️</span>
-                  <h4 className="text-lg font-semibold text-gray-800">{t.fortune.result.sections.consumption}</h4>
+                  <h4 className="text-base sm:text-lg font-semibold text-gray-800">{t.fortune.result.sections.consumption}</h4>
                 </div>
-                <p className="text-gray-700 whitespace-pre-line">{result.fortune.consumption}</p>
+                <p className="text-[15px] sm:text-base text-gray-700 leading-relaxed whitespace-pre-line">{result.fortune.consumption}</p>
               </div>
 
-              <div className="bg-white border-2 border-blue-200 rounded-xl p-5">
+              <div className="bg-white border-2 border-blue-200 rounded-xl p-4 sm:p-5">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-2xl">📚</span>
-                  <h4 className="text-lg font-semibold text-gray-800">{t.fortune.result.sections.academic}</h4>
+                  <h4 className="text-base sm:text-lg font-semibold text-gray-800">{t.fortune.result.sections.academic}</h4>
                 </div>
-                <p className="text-gray-700 whitespace-pre-line">{result.fortune.academic}</p>
+                <p className="text-[15px] sm:text-base text-gray-700 leading-relaxed whitespace-pre-line">{result.fortune.academic}</p>
               </div>
 
               {/* Lucky Items */}
-              <div className="bg-gradient-to-r from-yellow-100 to-orange-100 rounded-xl p-5">
+              <div className="bg-gradient-to-r from-yellow-100 to-orange-100 rounded-xl p-4 sm:p-5">
                 <h3 className="text-xl font-bold text-gray-800 mb-4 text-center">{t.fortune.result.sections.luckyItems}</h3>
-                <div className="grid grid-cols-3 gap-4">
+                <div className="grid grid-cols-3 gap-2 sm:gap-4">
                   <div className="text-center">
                     <div className="text-3xl mb-2">🎨</div>
                     <h4 className="font-semibold mb-1">{t.fortune.result.sections.luckyColor}</h4>
@@ -689,7 +689,7 @@ export default function FortunePage() {
               </div>
 
               {/* Fortune Flow */}
-              <div className="bg-white border-2 border-purple-200 rounded-xl p-5">
+              <div className="bg-white border-2 border-purple-200 rounded-xl p-4 sm:p-5">
                 <h3 className="text-xl font-bold text-gray-800 mb-4 text-center">{t.fortune.result.sections.fortuneFlow}</h3>
                 <div className="grid md:grid-cols-2 gap-4">
                   <div className="bg-green-50 rounded-lg p-4">
@@ -712,12 +712,12 @@ export default function FortunePage() {
               </div>
 
               {/* Final Advice */}
-              <div className="bg-gradient-to-r from-yellow-100 to-orange-100 border-2 border-yellow-300 rounded-xl p-5">
+              <div className="bg-gradient-to-r from-yellow-100 to-orange-100 border-2 border-yellow-300 rounded-xl p-4 sm:p-5">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-2xl">💡</span>
-                  <h4 className="text-lg font-semibold text-gray-800">{t.fortune.result.sections.advice}</h4>
+                  <h4 className="text-base sm:text-lg font-semibold text-gray-800">{t.fortune.result.sections.advice}</h4>
                 </div>
-                <p className="text-gray-700 font-medium whitespace-pre-line">{result.fortune.advice}</p>
+                <p className="text-[15px] sm:text-base text-gray-700 font-medium leading-relaxed whitespace-pre-line">{result.fortune.advice}</p>
               </div>
 
               {/* 쿠팡 파트너스 배너: 결과 하단 */}

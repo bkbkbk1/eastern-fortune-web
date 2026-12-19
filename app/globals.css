@@ -23,4 +23,14 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  /* 한국어는 단어 중간에서 줄바꿈되지 않도록 어절 단위로 끊고(keep-all),
+     긴 URL·영문 주소처럼 넘칠 수 있는 토큰만 break-word 로 안전하게 접습니다. */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* 모바일에서 한글 본문이 글자 크기 조정으로 들쭉날쭉해지지 않게 합니다. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }

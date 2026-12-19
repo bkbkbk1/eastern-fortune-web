@@ -76,7 +76,7 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen bg-slate-50">
       <SiteHeader />
-      <main className="mx-auto max-w-3xl px-5 py-10">
+      <main className="mx-auto max-w-3xl px-4 py-6 sm:px-5 sm:py-10">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }}
@@ -89,16 +89,16 @@ export default function AboutPage() {
           <span aria-hidden="true">/</span> <span className="text-slate-600">사이트 소개</span>
         </nav>
 
-        <article className="rounded-2xl border border-slate-200 bg-white p-6 md:p-9">
+        <article className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 md:p-9 overflow-x-hidden">
           <p className="text-xs font-semibold tracking-wide text-purple-600">사이트 안내</p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
+          <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 leading-tight text-balance sm:text-3xl">
             sajuopen.com 소개와 문의
           </h1>
           <p className="mt-3 text-sm text-slate-400">최종 수정 2026년 11월 24일</p>
 
-          <div className="mt-6 space-y-8 text-[15px] leading-8 text-slate-700">
+          <div className="mt-6 space-y-8 text-[15px] leading-relaxed text-slate-700 sm:text-base sm:leading-8">
             <section>
-              <h2 className="mb-2 text-xl font-bold text-slate-900">
+              <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">
                 왜 이 사이트를 만들었는가
               </h2>
               <p>
@@ -118,7 +118,7 @@ export default function AboutPage() {
             </section>
 
             <section>
-              <h2 className="mb-2 text-xl font-bold text-slate-900">무엇을 볼 수 있나</h2>
+              <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">무엇을 볼 수 있나</h2>
               <ul className="ml-1 space-y-2">
                 <li className="flex gap-2">
                   <span aria-hidden="true" className="text-purple-500">
@@ -153,7 +153,7 @@ export default function AboutPage() {
             </section>
 
             <section>
-              <h2 className="mb-2 text-xl font-bold text-slate-900">
+              <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">
                 어떻게 계산하는가
               </h2>
               <p>
@@ -182,7 +182,7 @@ export default function AboutPage() {
             </section>
 
             <section>
-              <h2 className="mb-2 text-xl font-bold text-slate-900">
+              <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">
                 AI 해석은 어떻게 만들어지나
               </h2>
               <p>
@@ -207,7 +207,7 @@ export default function AboutPage() {
             </section>
 
             <section>
-              <h2 className="mb-2 text-xl font-bold text-slate-900">콘텐츠 편집 원칙</h2>
+              <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">콘텐츠 편집 원칙</h2>
               <p>
                 가이드와 해설은 다음 다섯 가지 원칙으로 작성하고 점검합니다.
               </p>
@@ -262,7 +262,7 @@ export default function AboutPage() {
             </section>
 
             <section>
-              <h2 className="mb-2 text-xl font-bold text-slate-900">광고와 운영</h2>
+              <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">광고와 운영</h2>
               <p>
                 이 사이트는 무료로 운영되며, 운영 비용은 Google AdSense·카카오 애드핏 광고와
                 쿠팡 파트너스 제휴 배너로 충당합니다. 광고의 선택과 게재는 각 광고 사업자의
@@ -277,13 +277,13 @@ export default function AboutPage() {
             </section>
 
             <section>
-              <h2 className="mb-2 text-xl font-bold text-slate-900">운영자와 문의</h2>
+              <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">운영자와 문의</h2>
               <p>
                 sajuopen.com은 법인 없이 개인이 직접 만들고 운영하는 정보 서비스입니다. 명리학과
                 자미두수를 공부하면서 정리한 내용을 무료로 나누는 것이 목적이고, 유료 상담은
                 하지 않습니다.
               </p>
-              <div id="contact" className="mt-4 scroll-mt-24 rounded-xl border border-slate-200 bg-slate-50 p-5">
+              <div id="contact" className="mt-4 scroll-mt-24 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
                 <p className="text-sm font-semibold text-slate-900">문의·오류 제보</p>
                 <p className="mt-1 text-sm text-slate-600">
                   <a
@@ -293,7 +293,7 @@ export default function AboutPage() {
                     {CONTACT_EMAIL}
                   </a>
                 </p>
-                <p className="mt-2 text-sm leading-7 text-slate-600">
+                <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:leading-7">
                   계산 결과가 이상할 때는 생년월일·출생 시각·양력/음력 선택과 함께 화면에 나온
                   오류 문구를 적어 주시면 원인을 찾기 쉽습니다. 보통 3일 안에 답장드리며, 개인정보
                   관련 요청은 개인정보처리방침에 적힌 절차를 따릅니다.
@@ -302,7 +302,7 @@ export default function AboutPage() {
             </section>
 
             <section>
-              <h2 className="mb-2 text-xl font-bold text-slate-900">주요 변경 이력</h2>
+              <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">주요 변경 이력</h2>
               <ul className="ml-1 space-y-1 text-[15px] leading-7">
                 <li className="flex gap-2">
                   <span aria-hidden="true" className="text-purple-500">

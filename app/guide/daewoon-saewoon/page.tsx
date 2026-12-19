@@ -104,7 +104,7 @@ const yearPillarExamples = [
 
 export default function DaewoonSaewoonPage() {
   return (
-    <main className="mx-auto max-w-3xl px-5 py-10">
+    <main className="mx-auto max-w-3xl px-4 py-6 sm:px-5 sm:py-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
@@ -121,16 +121,16 @@ export default function DaewoonSaewoonPage() {
         <span aria-hidden="true">/</span> <span className="text-slate-600">대운과 세운</span>
       </nav>
 
-      <article className="rounded-2xl border border-slate-200 bg-white p-6 md:p-9">
+      <article className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 md:p-9 overflow-x-hidden">
         <p className="text-xs font-semibold tracking-wide text-purple-600">시간과 운</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
+        <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 leading-tight text-balance sm:text-3xl">
           대운(大運)과 세운(歲運) 보는 법
         </h1>
         <p className="mt-3 text-sm text-slate-400">2026년 11월 24일 · 읽는 시간 약 8분</p>
 
-        <div className="mt-6 space-y-8 text-[15px] leading-8 text-slate-700">
+        <div className="mt-6 space-y-8 text-[15px] leading-relaxed text-slate-700 sm:text-base sm:leading-8">
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">
               사주는 &lsquo;무엇&rsquo;, 운은 &lsquo;언제&rsquo;
             </h2>
             <p>
@@ -158,7 +158,7 @@ export default function DaewoonSaewoonPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">
               대운은 어떻게 세우는가
             </h2>
             <p>
@@ -186,7 +186,7 @@ export default function DaewoonSaewoonPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">
               세운은 입춘에서 시작한다
             </h2>
             <p>
@@ -207,7 +207,7 @@ export default function DaewoonSaewoonPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">
               2027 정미년 세운, 일간별로 이렇게 읽는다
             </h2>
             <p>
@@ -219,13 +219,13 @@ export default function DaewoonSaewoonPage() {
               {yearPillarExamples.map((example) => (
                 <div
                   key={example.ilgan}
-                  className="rounded-xl border border-slate-200 p-4"
+                  className="rounded-xl border border-slate-200 p-3.5 sm:p-4"
                 >
                   <p className="text-sm font-bold text-slate-900">
                     {example.ilgan}{" "}
                     <span className="font-semibold text-purple-600">→ {example.relation}</span>
                   </p>
-                  <p className="mt-1.5 text-sm leading-7 text-slate-600">{example.body}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600 sm:leading-7">{example.body}</p>
                 </div>
               ))}
             </div>
@@ -239,7 +239,7 @@ export default function DaewoonSaewoonPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">
               교운기: 대운이 바뀌는 1~2년
             </h2>
             <p>
@@ -253,7 +253,7 @@ export default function DaewoonSaewoonPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">
               운을 쓰는 태도
             </h2>
             <p>
@@ -288,7 +288,7 @@ export default function DaewoonSaewoonPage() {
         </div>
       </article>
 
-      <section className="mt-8 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 p-7 text-center text-white">
+      <section className="mt-8 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 p-5 text-center text-white sm:p-7">
         <h2 className="text-xl font-bold">내 대운과 2027년 세운 확인하기</h2>
         <p className="mt-2 text-sm text-purple-50">
           생년월일시를 입력하면 대운의 흐름과 2027년 정미년 세운을 함께 계산해 무료로 보여

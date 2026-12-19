@@ -113,7 +113,7 @@ const steps = [
 
 export default function CompatibilityPage() {
   return (
-    <main className="mx-auto max-w-3xl px-5 py-10">
+    <main className="mx-auto max-w-3xl px-4 py-6 sm:px-5 sm:py-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
@@ -130,16 +130,16 @@ export default function CompatibilityPage() {
         <span aria-hidden="true">/</span> <span className="text-slate-600">사주 궁합</span>
       </nav>
 
-      <article className="rounded-2xl border border-slate-200 bg-white p-6 md:p-9">
+      <article className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 md:p-9 overflow-x-hidden">
         <p className="text-xs font-semibold tracking-wide text-purple-600">관계 분석</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
+        <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 leading-tight text-balance sm:text-3xl">
           사주 궁합 보는 핵심 기준
         </h1>
         <p className="mt-3 text-sm text-slate-400">2026년 11월 24일 · 읽는 시간 약 7분</p>
 
-        <div className="mt-6 space-y-8 text-[15px] leading-8 text-slate-700">
+        <div className="mt-6 space-y-8 text-[15px] leading-relaxed text-slate-700 sm:text-base sm:leading-8">
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">
               궁합은 두 사람의 여덟 글자를 겹쳐 보는 일
             </h2>
             <p>
@@ -158,7 +158,7 @@ export default function CompatibilityPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">
               관계의 다섯 가지 모양
             </h2>
             <p>
@@ -168,20 +168,20 @@ export default function CompatibilityPage() {
             </p>
             <div className="mt-4 space-y-3">
               {relations.map((relation) => (
-                <div key={relation.kind} className="rounded-xl border border-slate-200 p-4">
+                <div key={relation.kind} className="rounded-xl border border-slate-200 p-3.5 sm:p-4">
                   <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                     <p className="text-sm font-bold text-slate-900">{relation.kind}</p>
                     <p className="text-xs font-semibold text-purple-600">{relation.meaning}</p>
                   </div>
                   <p className="mt-1 text-xs text-slate-500">{relation.pairs}</p>
-                  <p className="mt-2 text-sm leading-7 text-slate-600">{relation.desc}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:leading-7">{relation.desc}</p>
                 </div>
               ))}
             </div>
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">
               오행 보완이 실질적인 궁합이다
             </h2>
             <p>
@@ -200,7 +200,7 @@ export default function CompatibilityPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">
               충이 있어도 함께 사는 법
             </h2>
             <p>
@@ -219,19 +219,19 @@ export default function CompatibilityPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">궁합을 보는 순서</h2>
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">궁합을 보는 순서</h2>
             <div className="mt-3 space-y-3">
               {steps.map((step) => (
                 <div key={step.title} className="rounded-xl bg-slate-50 p-4">
                   <p className="text-sm font-bold text-slate-900">{step.title}</p>
-                  <p className="mt-1.5 text-sm leading-7 text-slate-600">{step.body}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600 sm:leading-7">{step.body}</p>
                 </div>
               ))}
             </div>
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">
               궁합이 말해 주지 않는 것
             </h2>
             <p>
@@ -268,7 +268,7 @@ export default function CompatibilityPage() {
         </div>
       </article>
 
-      <section className="mt-8 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 p-7 text-center text-white">
+      <section className="mt-8 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 p-5 text-center text-white sm:p-7">
         <h2 className="text-xl font-bold">내 사주와 오행 구성 확인하기</h2>
         <p className="mt-2 text-sm text-purple-50">
           두 사람의 생년월일시를 각각 입력하면 일간·일지와 오행 분포를 계산해 비교할 수 있습니다.

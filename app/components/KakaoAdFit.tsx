@@ -68,7 +68,7 @@ export default function KakaoAdFit({
 
   return (
     <div
-      className={`flex w-full justify-center ${className}`}
+      className={`flex w-full max-w-full justify-center overflow-hidden ${className}`}
       data-adfit-unit={unit}
       aria-label="광고"
     >

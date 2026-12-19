@@ -135,7 +135,7 @@ export default function GuideIndexPage() {
   const totalArticles = groups.reduce((sum, group) => sum + group.articles.length, 0);
 
   return (
-    <main className="mx-auto max-w-3xl px-5 py-10">
+    <main className="mx-auto max-w-3xl px-4 py-6 sm:px-5 sm:py-10">
       <nav aria-label="위치" className="mb-6 text-xs text-slate-400">
         <a href="/" className="hover:text-purple-600">
           홈
@@ -143,10 +143,10 @@ export default function GuideIndexPage() {
         <span aria-hidden="true">/</span> <span className="text-slate-600">가이드</span>
       </nav>
 
-      <h1 className="text-3xl font-bold tracking-tight text-slate-900">
+      <h1 className="text-2xl font-bold tracking-tight text-slate-900 leading-tight text-balance sm:text-3xl">
         사주·자미두수 가이드
       </h1>
-      <p className="mt-4 text-[15px] leading-8 text-slate-700">
+      <p className="mt-4 text-[15px] leading-relaxed text-slate-700 sm:text-base sm:leading-8">
         운세 풀이는 결과만 읽어도 재미있지만, 그 결과가 어떤 원리에서 나온 것인지 알면 훨씬
         쓸모가 있습니다. 같은 &lsquo;재물운이 좋다&rsquo;는 말도 내 사주에서 재성이 무엇을
         가리키는지에 따라 해석이 달라지고, 같은 정미년이라도 타고난 오행의 구성에 따라 체감이
@@ -168,7 +168,7 @@ export default function GuideIndexPage() {
 
       {groups.map((group) => (
         <section key={group.key} id={group.key} className="mt-10 scroll-mt-24">
-          <h2 className="text-xl font-bold text-slate-900">{group.title}</h2>
+          <h2 className="text-lg font-bold text-slate-900 sm:text-xl">{group.title}</h2>
           <p className="mt-1 text-sm text-slate-500">{group.caption}</p>
 
           <div className="mt-4 space-y-5">
@@ -176,7 +176,7 @@ export default function GuideIndexPage() {
               <a
                 key={article.href}
                 href={article.href}
-                className="block rounded-2xl border border-slate-200 bg-white p-6 transition-shadow hover:border-purple-200 hover:shadow-md"
+                className="block rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 transition-shadow hover:border-purple-200 hover:shadow-md"
               >
                 <div className="mb-3 flex items-center gap-3">
                   <span className="text-2xl" aria-hidden="true">
@@ -186,8 +186,8 @@ export default function GuideIndexPage() {
                     {article.tag}
                   </span>
                 </div>
-                <h3 className="text-xl font-bold text-slate-900">{article.title}</h3>
-                <p className="mt-2 text-[15px] leading-7 text-slate-600">{article.description}</p>
+                <h3 className="text-lg font-bold text-slate-900 sm:text-xl">{article.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-slate-600 sm:leading-7">{article.description}</p>
                 <ul className="mt-4 space-y-1.5">
                   {article.points.map((point) => (
                     <li key={point} className="flex items-start gap-2 text-sm text-slate-600">
@@ -205,9 +205,9 @@ export default function GuideIndexPage() {
         </section>
       ))}
 
-      <section className="mt-10 rounded-2xl border border-slate-200 bg-white p-6">
+      <section className="mt-10 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
         <h2 className="text-lg font-bold text-slate-900">운세를 읽을 때 흔한 오해 세 가지</h2>
-        <ul className="mt-3 space-y-3 text-[15px] leading-7 text-slate-700">
+        <ul className="mt-3 space-y-3 text-[15px] leading-relaxed text-slate-700 sm:leading-7">
           <li className="flex gap-2">
             <span aria-hidden="true" className="mt-0.5 text-purple-500">&#x2022;</span>
             <span>
@@ -233,14 +233,14 @@ export default function GuideIndexPage() {
             </span>
           </li>
         </ul>
-        <p className="mt-4 text-[15px] leading-7 text-slate-600">
+        <p className="mt-4 text-[15px] leading-relaxed text-slate-600 sm:leading-7">
           이 세 가지만 기억해도 풀이를 훨씬 담담하게, 그리고 실용적으로 읽을 수 있습니다.
         </p>
       </section>
 
-      <section className="mt-12 rounded-2xl border border-amber-200 bg-amber-50 p-6">
+      <section className="mt-12 rounded-2xl border border-amber-200 bg-amber-50 p-4 sm:p-6">
         <h2 className="text-lg font-bold text-slate-900">어떤 순서로 읽으면 좋을까요?</h2>
-        <p className="mt-2 text-[15px] leading-7 text-slate-700">
+        <p className="mt-2 text-[15px] leading-relaxed text-slate-700 sm:leading-7">
           처음이라면 <strong>사주팔자 기초 → 오행과 용신 → 십성</strong> 순서로 언어를 익히고,{" "}
           <strong>2027년 정미년 → 12띠별 운세 → 일간별 운세</strong>로 시간을 읽은 뒤,{" "}
           <strong>대운과 세운</strong>으로 흐름을 겹쳐 보고, <strong>궁합</strong>으로 관계를,
@@ -249,14 +249,14 @@ export default function GuideIndexPage() {
           두 편씩 나누어 읽어도 좋습니다. 일간별 운세는 급할 때 내 일간 한 편만 골라 읽어도
           됩니다.
         </p>
-        <p className="mt-3 text-[15px] leading-7 text-slate-700">
+        <p className="mt-3 text-[15px] leading-relaxed text-slate-700 sm:leading-7">
           이미 사주를 어느 정도 아는 분이라면 <strong>정미년 해설</strong>과{" "}
           <strong>대운·세운</strong>부터 읽어도 됩니다. 오행과 십성은 결과를 해석하다 막힐 때
           다시 찾아오는 사전처럼 쓰시면 됩니다.
         </p>
       </section>
 
-      <section className="mt-10 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 p-7 text-center text-white">
+      <section className="mt-10 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 p-5 text-center text-white sm:p-7">
         <h2 className="text-xl font-bold">내 명식으로 바로 확인해 보기</h2>
         <p className="mt-2 text-sm text-purple-50">
           생년월일시만 입력하면 2027년 정미년 사주 풀이와 자미두수 명반을 무료로 볼 수 있습니다.

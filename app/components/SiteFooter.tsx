@@ -3,7 +3,7 @@ const CONTACT_EMAIL = "person.bk.scholarship@gmail.com";
 export default function SiteFooter() {
   return (
     <footer className="mt-16 border-t border-slate-200 bg-white">
-      <div className="mx-auto max-w-3xl px-5 py-8 text-sm text-slate-500">
+      <div className="mx-auto max-w-3xl px-4 py-8 text-sm text-slate-500 sm:px-5">
         <nav aria-label="바닥글 메뉴" className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-slate-600">
           <a href="/" className="hover:text-purple-600 transition-colors">
             홈

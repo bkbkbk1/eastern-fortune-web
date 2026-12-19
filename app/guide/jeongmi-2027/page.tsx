@@ -46,7 +46,7 @@ const articleJsonLd = {
 
 export default function Jeongmi2027Page() {
   return (
-    <main className="mx-auto max-w-3xl px-5 py-10">
+    <main className="mx-auto max-w-3xl px-4 py-6 sm:px-5 sm:py-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
@@ -64,16 +64,16 @@ export default function Jeongmi2027Page() {
         <span className="text-slate-600">2027년 정미년</span>
       </nav>
 
-      <article className="rounded-2xl border border-slate-200 bg-white p-6 md:p-9">
+      <article className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 md:p-9 overflow-x-hidden">
         <p className="text-xs font-semibold tracking-wide text-purple-600">연운(年運) 해설</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
+        <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 leading-tight text-balance sm:text-3xl">
           2027년 정미년, 붉은 양의 해
         </h1>
         <p className="mt-3 text-sm text-slate-400">2026년 11월 24일 · 읽는 시간 약 7분</p>
 
-        <div className="mt-6 space-y-8 text-[15px] leading-8 text-slate-700">
+        <div className="mt-6 space-y-8 text-[15px] leading-relaxed text-slate-700 sm:text-base sm:leading-8">
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">정미년은 어떤 해인가</h2>
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">정미년은 어떤 해인가</h2>
             <p>
               2027년은 육십갑자의 마흔 네 번째 해, 정미년(丁未年)입니다. 천간의 정(丁)은 음의
               불, 지지의 미(未)는 양을 뜻하는 흙입니다. 불은 오행에서 붉은색에 짝지어지므로 이 해를
@@ -86,7 +86,7 @@ export default function Jeongmi2027Page() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">해가 바뀌는 기준은 입춘이다</h2>
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">해가 바뀌는 기준은 입춘이다</h2>
             <p>
               사주에서 한 해의 경계는 1월 1일도, 설날도 아닙니다. 절기의 첫머리인 입춘(立春)입니다.
               2027년 입춘은 2월 4일 10시 46분이므로, 그 시각 이전에 태어난 사람은 아직 병오년의
@@ -100,7 +100,7 @@ export default function Jeongmi2027Page() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">천간 정화(丁火): 등불과 촛불</h2>
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">천간 정화(丁火): 등불과 촛불</h2>
             <p>
               정화는 음양으로는 음화(陰火), 오행으로는 화(火)입니다. 비유하면 어둠 속의 등불,
               촛불, 별빛, 달빛입니다. 스스로 타오르기보다 주변을 비추고, 넓게 번지기보다 가까운
@@ -113,7 +113,7 @@ export default function Jeongmi2027Page() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">지지 미토(未土): 늦여름의 마른 흙</h2>
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">지지 미토(未土): 늦여름의 마른 흙</h2>
             <p>
               미(未)는 열두 지지의 여덟 번째로, 음의 토입니다. 절기로는 소서(小暑)에서 입추(立秋)
               전까지, 음력 6월, 하루로는 오후 1시에서 3시, 방위로는 남서쪽에 자리합니다. 동물로는
@@ -128,7 +128,7 @@ export default function Jeongmi2027Page() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">화생토: 불이 흙으로 스며드는 해</h2>
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">화생토: 불이 흙으로 스며드는 해</h2>
             <p>
               정미년의 핵심은 천간의 불이 지지의 흙을 낳는 관계, 곧 화생토(火生土)입니다. 위아래가
               서로 해치지 않고 아래로 흘러내리는 상생 구조여서, 육십갑자 가운데서도 유난히 안정된
@@ -144,7 +144,7 @@ export default function Jeongmi2027Page() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">재물 흐름을 보는 법</h2>
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">재물 흐름을 보는 법</h2>
             <p>
               사주에서 재물은 대개 &lsquo;내가 극하는 오행&rsquo;입니다. 화(火)에게 재물은
               금(金)이고, 금을 낳는 것은 토(土)입니다. 정미년은 불이 흙을 낳고 그 흙이 다시 금을
@@ -160,7 +160,7 @@ export default function Jeongmi2027Page() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">직장과 일의 흐름</h2>
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">직장과 일의 흐름</h2>
             <p>
               화(火)에게 조직과 규율, 곧 관성은 수(水)입니다. 정미년에는 지지의 토가 수를 막아
               세우기 때문에, 조직의 압박이 2026년보다 누그러지고 개인의 재량이 늘어납니다. 대신
@@ -173,7 +173,7 @@ export default function Jeongmi2027Page() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">건강에서 조심할 지점</h2>
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">건강에서 조심할 지점</h2>
             <p>
               미토는 비위(脾胃), 곧 소화기와 근육, 입과 입술에 대응합니다. 뜨겁고 마른 흙이라
               위에 열이 쌓이기 쉬워 구내염, 속쓰림, 변비, 피부 건조가 흔해지고, 늦은 밤의 식사와
@@ -186,7 +186,7 @@ export default function Jeongmi2027Page() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">내 명식에서 확인할 세 가지</h2>
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">내 명식에서 확인할 세 가지</h2>
             <ul className="ml-1 space-y-2">
               <li className="flex gap-2">
                 <span aria-hidden="true" className="text-purple-500">
@@ -224,7 +224,7 @@ export default function Jeongmi2027Page() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">정리</h2>
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">정리</h2>
             <p>
               정미년은 크게 벌리기보다 데우고 쌓는 해입니다. 그 온기가 나에게 이로운지는 타고난
               오행의 균형이 결정합니다. 불을 키우되 물을 잊지 않고, 새 일을 벌이기보다 손에 쥔
@@ -234,7 +234,7 @@ export default function Jeongmi2027Page() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">
               일간별로 더 깊게 읽기
             </h2>
             <p>
@@ -284,7 +284,7 @@ export default function Jeongmi2027Page() {
         </div>
       </article>
 
-      <section className="mt-8 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 p-7 text-center text-white">
+      <section className="mt-8 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 p-5 text-center text-white sm:p-7">
         <h2 className="text-xl font-bold">내 사주로 정미년 확인하기</h2>
         <p className="mt-2 text-sm text-purple-50">
           생년월일시를 입력하면 일간과 오행 분포를 반영한 2027년 정미년 풀이를 무료로 볼 수

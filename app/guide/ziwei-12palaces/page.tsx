@@ -50,7 +50,7 @@ const palaces = [
 
 export default function ZiweiTwelvePalacesPage() {
   return (
-    <main className="mx-auto max-w-3xl px-5 py-10">
+    <main className="mx-auto max-w-3xl px-4 py-6 sm:px-5 sm:py-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
@@ -67,16 +67,16 @@ export default function ZiweiTwelvePalacesPage() {
         <span aria-hidden="true">/</span> <span className="text-slate-600">자미두수 12궁</span>
       </nav>
 
-      <article className="rounded-2xl border border-slate-200 bg-white p-6 md:p-9">
+      <article className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 md:p-9 overflow-x-hidden">
         <p className="text-xs font-semibold tracking-wide text-purple-600">자미두수</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
+        <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 leading-tight text-balance sm:text-3xl">
           자미두수 12궁과 대한·유년
         </h1>
         <p className="mt-3 text-sm text-slate-400">2026년 11월 16일 · 읽는 시간 약 8분</p>
 
-        <div className="mt-6 space-y-8 text-[15px] leading-8 text-slate-700">
+        <div className="mt-6 space-y-8 text-[15px] leading-relaxed text-slate-700 sm:text-base sm:leading-8">
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">자미두수는 무엇을 보는가</h2>
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">자미두수는 무엇을 보는가</h2>
             <p>
               자미두수(紫微斗數)는 하늘의 별자리 배치를 사람의 명반에 옮겨 읽는 동아시아 점성
               체계입니다. 전승에 따르면 북송 초의 도학자 진희이(陳希夷)에게서 이어졌다고 하며,
@@ -88,7 +88,7 @@ export default function ZiweiTwelvePalacesPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">명반은 이렇게 세워진다</h2>
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">명반은 이렇게 세워진다</h2>
             <p>
               명반을 만들려면 음력 생년월일과 태어난 시각, 그리고 성별이 필요합니다. 먼저 출생
               연월일시로 오행국(수이국·목삼국·금사국·토오국·화육국)을 정하고, 이어서 명궁과 신궁의
@@ -99,7 +99,7 @@ export default function ZiweiTwelvePalacesPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">명궁과 신궁</h2>
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">명궁과 신궁</h2>
             <p>
               명궁(命宮)은 명반의 주인방입니다. 타고난 성격과 재능, 평생을 관통하는 큰 흐름이 여기에
               모입니다. 신궁(身宮)은 후천적으로 몸과 생활을 이끄는 자리로, 나이가 들수록 비중이
@@ -109,12 +109,12 @@ export default function ZiweiTwelvePalacesPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">열두 개의 방, 12궁</h2>
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">열두 개의 방, 12궁</h2>
             <p>
               명궁을 기준으로 시계 반대 방향으로 열두 영역이 이어집니다. 각 궁은 삶의 한 부문을
               전담하므로, 같은 별이라도 어느 궁에 앉았는지에 따라 전혀 다른 이야기가 됩니다.
             </p>
-            <div className="mt-4 overflow-hidden rounded-xl border border-slate-200">
+            <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200">
               <table className="w-full border-collapse text-left text-sm">
                 <thead className="bg-slate-50 text-slate-600">
                   <tr>
@@ -137,7 +137,7 @@ export default function ZiweiTwelvePalacesPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">한 궁만 보지 않는 이유: 삼방사정</h2>
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">한 궁만 보지 않는 이유: 삼방사정</h2>
             <p>
               자미두수에서는 한 궁을 그 방 하나로 판단하지 않습니다. 그 궁과 네 칸씩 떨어진 두 궁,
               그리고 마주 보는 궁을 함께 묶어 읽는데 이를 삼방사정(三方四正)이라고 합니다. 예컨대
@@ -148,7 +148,7 @@ export default function ZiweiTwelvePalacesPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">대한(大限): 10년의 큰 흐름</h2>
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">대한(大限): 10년의 큰 흐름</h2>
             <p>
               대한은 열 해 단위로 옮겨 가는 큰 운입니다. 오행국에 따라 대한이 시작되는 나이가 달라
               지고(수이국 2세, 목삼국 3세, 금사국 4세, 토오국 5세, 화육국 6세), 양남음녀는 순행,
@@ -159,7 +159,7 @@ export default function ZiweiTwelvePalacesPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">유년(流年): 한 해의 초점</h2>
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">유년(流年): 한 해의 초점</h2>
             <p>
               유년은 해마다 바뀌는 운으로, 그해의 지지에 해당하는 궁이 유년 명궁이 됩니다. 2027년은
               미(未)의 해이므로 유년 명궁이 미에 놓이고, 그 자리와 삼방사정에 어떤 별이 있는지가
@@ -170,9 +170,9 @@ export default function ZiweiTwelvePalacesPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">사주와 자미두수는 무엇이 다른가</h2>
-            <div className="mt-3 overflow-hidden rounded-xl border border-slate-200">
-              <table className="w-full border-collapse text-left text-sm">
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">사주와 자미두수는 무엇이 다른가</h2>
+            <div className="mt-3 overflow-x-auto rounded-xl border border-slate-200">
+              <table className="w-full min-w-[520px] border-collapse text-left text-sm">
                 <thead className="bg-slate-50 text-slate-600">
                   <tr>
                     <th className="px-4 py-2 font-semibold">구분</th>
@@ -212,7 +212,7 @@ export default function ZiweiTwelvePalacesPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">읽을 때의 태도</h2>
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">읽을 때의 태도</h2>
             <p>
               자미두수는 별의 이름이 강렬해서 단정적인 해석으로 흐르기 쉽습니다. 그러나 명반은
               가능성의 지도이고, 실제 삶은 그 위에서 매일의 선택으로 채워집니다. 흉한 별이 있다는
@@ -243,7 +243,7 @@ export default function ZiweiTwelvePalacesPage() {
         </div>
       </article>
 
-      <section className="mt-8 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 p-7 text-center text-white">
+      <section className="mt-8 rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 p-5 text-center text-white sm:p-7">
         <h2 className="text-xl font-bold">내 자미두수 명반 보기</h2>
         <p className="mt-2 text-sm text-violet-50">
           생년월일시와 성별을 입력하면 12궁 명반과 대한·유년 흐름을 무료로 확인할 수 있습니다.

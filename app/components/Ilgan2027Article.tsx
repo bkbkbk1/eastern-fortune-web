@@ -17,7 +17,7 @@ export default function Ilgan2027Article({ guide }: { guide: IlganGuide }) {
   const { prev, next } = ilganNeighbors(guide.slug);
 
   return (
-    <main className="mx-auto max-w-3xl px-5 py-10">
+    <main className="mx-auto max-w-3xl px-4 py-6 sm:px-5 sm:py-10">
       <nav aria-label="위치" className="mb-6 text-xs text-slate-400">
         <a href="/" className="hover:text-purple-600">
           홈
@@ -34,20 +34,20 @@ export default function Ilgan2027Article({ guide }: { guide: IlganGuide }) {
         <span className="text-slate-600">{guide.ilgan} 일간</span>
       </nav>
 
-      <article className="rounded-2xl border border-slate-200 bg-white p-6 md:p-9">
+      <article className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 md:p-9 overflow-x-hidden">
         <p className="text-xs font-semibold tracking-wide text-purple-600">
           2027 정미년 일간별 운세
         </p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
+        <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 leading-tight text-balance sm:text-3xl">
           {guide.ilgan}({guide.hanja}) 일간의 2027년 정미년
         </h1>
         <p className="mt-3 text-sm text-slate-400">
           2026년 12월 5일 · 읽는 시간 약 {guide.readMinutes}분
         </p>
 
-        <p className="mt-6 text-[15px] leading-8 text-slate-700">{guide.lead}</p>
+        <p className="mt-6 text-[15px] leading-relaxed text-slate-700 sm:text-base sm:leading-8">{guide.lead}</p>
 
-        <section className="mt-7 rounded-2xl border border-purple-100 bg-purple-50/60 p-5">
+        <section className="mt-7 rounded-2xl border border-purple-100 bg-purple-50/60 p-4 sm:p-5">
           <h2 className="text-sm font-bold text-purple-800">
             {guide.ilgan}과 정미년의 관계 한눈에 보기
           </h2>
@@ -63,10 +63,10 @@ export default function Ilgan2027Article({ guide }: { guide: IlganGuide }) {
           </dl>
         </section>
 
-        <div className="mt-8 space-y-8 text-[15px] leading-8 text-slate-700">
+        <div className="mt-8 space-y-8 text-[15px] leading-relaxed text-slate-700 sm:text-base sm:leading-8">
           {guide.sections.map((section) => (
             <section key={section.heading}>
-              <h2 className="mb-2 text-xl font-bold text-slate-900">
+              <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">
                 {section.heading}
               </h2>
               {section.paragraphs.map((paragraph) => (
@@ -79,12 +79,12 @@ export default function Ilgan2027Article({ guide }: { guide: IlganGuide }) {
                   {section.bullets.map((bullet) => (
                     <li
                       key={bullet.label}
-                      className="rounded-xl border border-slate-200 p-4"
+                      className="rounded-xl border border-slate-200 p-3.5 sm:p-4"
                     >
                       <p className="text-sm font-bold text-slate-900">
                         {bullet.label}
                       </p>
-                      <p className="mt-1.5 text-sm leading-7 text-slate-600">
+                      <p className="mt-1.5 text-sm leading-relaxed text-slate-600 sm:leading-7">
                         {bullet.value}
                       </p>
                     </li>
@@ -94,7 +94,7 @@ export default function Ilgan2027Article({ guide }: { guide: IlganGuide }) {
             </section>
           ))}
 
-          <section className="rounded-2xl border border-amber-200 bg-amber-50 p-5">
+          <section className="rounded-2xl border border-amber-200 bg-amber-50 p-4 sm:p-5">
             <h2 className="mb-1 text-lg font-bold text-slate-900">
               내 명식에서 확인할 세 가지
             </h2>
@@ -111,7 +111,7 @@ export default function Ilgan2027Article({ guide }: { guide: IlganGuide }) {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">정리</h2>
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">정리</h2>
             <p>{guide.closing}</p>
           </section>
         </div>
@@ -144,7 +144,7 @@ export default function Ilgan2027Article({ guide }: { guide: IlganGuide }) {
         </div>
       </article>
 
-      <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-6">
+      <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
         <h2 className="text-lg font-bold text-slate-900">
           {ILGAN_2027_SERIES.title} 열 편
         </h2>
@@ -170,7 +170,7 @@ export default function Ilgan2027Article({ guide }: { guide: IlganGuide }) {
         </div>
       </section>
 
-      <section className="mt-8 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 p-7 text-center text-white">
+      <section className="mt-8 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 p-5 text-center text-white sm:p-7">
         <h2 className="text-xl font-bold">내 사주로 정미년 확인하기</h2>
         <p className="mt-2 text-sm text-purple-50">
           생년월일시를 입력하면 일간과 오행 분포를 반영한 2027년 정미년 풀이를 무료로 볼 수

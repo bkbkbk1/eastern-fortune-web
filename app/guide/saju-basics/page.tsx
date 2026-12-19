@@ -68,7 +68,7 @@ const fiveElements = [
 
 export default function SajuBasicsPage() {
   return (
-    <main className="mx-auto max-w-3xl px-5 py-10">
+    <main className="mx-auto max-w-3xl px-4 py-6 sm:px-5 sm:py-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
@@ -85,16 +85,16 @@ export default function SajuBasicsPage() {
         <span aria-hidden="true">/</span> <span className="text-slate-600">사주팔자 기초</span>
       </nav>
 
-      <article className="rounded-2xl border border-slate-200 bg-white p-6 md:p-9">
+      <article className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 md:p-9 overflow-x-hidden">
         <p className="text-xs font-semibold tracking-wide text-purple-600">기초 이론</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900">
+        <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 leading-tight text-balance sm:text-3xl">
           사주팔자 기초: 네 기둥과 다섯 기운, 열 가지 관계
         </h1>
         <p className="mt-3 text-sm text-slate-400">2026년 11월 16일 · 읽는 시간 약 8분</p>
 
-        <div className="mt-6 space-y-8 text-[15px] leading-8 text-slate-700">
+        <div className="mt-6 space-y-8 text-[15px] leading-relaxed text-slate-700 sm:text-base sm:leading-8">
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">여덟 글자는 어디서 오는가</h2>
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">여덟 글자는 어디서 오는가</h2>
             <p>
               사주(四柱)는 태어난 연·월·일·시를 각각 한 기둥으로 세운 네 개의 기둥이고, 팔자(八字)는
               그 기둥마다 위아래 두 글자씩 붙어 여덟 글자가 된다는 뜻입니다. 위쪽 글자를 천간(天干),
@@ -107,7 +107,7 @@ export default function SajuBasicsPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">네 기둥이 보여주는 것</h2>
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">네 기둥이 보여주는 것</h2>
             <p>
               전통적으로 각 기둥은 시간의 구간과 삶의 영역을 함께 맡습니다. 다만 이 배속은 해석의
               출발점일 뿐 절대적인 규칙은 아닙니다.
@@ -156,14 +156,14 @@ export default function SajuBasicsPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">음양오행: 다섯 가지 기운</h2>
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">음양오행: 다섯 가지 기운</h2>
             <p>
               여덟 글자는 결국 다섯 가지 기운의 배합으로 환산됩니다. 오행은 물질의 목록이 아니라
               움직임의 성질입니다. 같은 나무라도 봄의 나무와 마른 나무가 다르듯, 오행은 계절과
               방향, 장기, 감정까지 함께 묶어 읽습니다.
             </p>
-            <div className="mt-4 overflow-hidden rounded-xl border border-slate-200">
-              <table className="w-full border-collapse text-left text-sm">
+            <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200">
+              <table className="w-full min-w-[480px] border-collapse text-left text-sm">
                 <thead className="bg-slate-50 text-slate-600">
                   <tr>
                     <th className="px-4 py-2 font-semibold">오행</th>
@@ -185,7 +185,7 @@ export default function SajuBasicsPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">상생과 상극</h2>
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">상생과 상극</h2>
             <p>
               오행은 서로를 낳고(생) 서로를 누릅니다(극). 낳는 흐름은 목생화, 화생토, 토생금,
               금생수, 수생목입니다. 나무가 타서 불이 되고, 불이 재가 되어 흙이 되고, 흙 속에서
@@ -199,7 +199,7 @@ export default function SajuBasicsPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">십신: 나와 여덟 글자의 관계</h2>
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">십신: 나와 여덟 글자의 관계</h2>
             <p>
               십신(十神)은 일간을 기준으로 다른 글자와의 오행 관계를 다섯으로 나누고, 다시 음양이
               같은지 다른지로 열 가지로 세분한 것입니다. 같은 오행끼리는 비겁, 내가 생하는 오행은
@@ -255,7 +255,7 @@ export default function SajuBasicsPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">사주를 읽는 순서</h2>
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">사주를 읽는 순서</h2>
             <p>
               실전에서는 보통 네 단계를 밟습니다. 첫째, 일간이 무엇인지 확인해 그 사람의 중심 성질을
               잡습니다. 둘째, 월지를 기준으로 일간이 힘이 센지 약한지 판단합니다. 셋째, 오행의 분포를
@@ -266,7 +266,7 @@ export default function SajuBasicsPage() {
           </section>
 
           <section>
-            <h2 className="mb-2 text-xl font-bold text-slate-900">한계를 알고 쓰는 도구</h2>
+            <h2 className="mb-2 text-lg font-bold text-slate-900 sm:text-xl">한계를 알고 쓰는 도구</h2>
             <p>
               사주는 결정론이 아니라 경향의 지도입니다. 같은 사주를 가진 사람도 선택과 환경에 따라
               전혀 다른 삶을 삽니다. 그래서 사주는 &lsquo;무슨 일이 반드시 일어난다&rsquo;가 아니라
@@ -298,7 +298,7 @@ export default function SajuBasicsPage() {
         </div>
       </article>
 
-      <section className="mt-8 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 p-7 text-center text-white">
+      <section className="mt-8 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 p-5 text-center text-white sm:p-7">
         <h2 className="text-xl font-bold">내 사주팔자 직접 세워 보기</h2>
         <p className="mt-2 text-sm text-purple-50">
           생년월일시를 입력하면 네 기둥과 오행 구성을 계산해 2027년 해석까지 무료로 보여드립니다.
