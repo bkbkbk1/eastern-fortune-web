@@ -77,9 +77,9 @@ export default function Home() {
             </a>
           </div>
 
-          {/* 광고: '운세 보러 가기' 버튼 바로 아래 — 쿠팡 파트너스 추천 상품 배너 */}
+          {/* 광고: '운세 보러 가기' 버튼 바로 아래 — 카카오 애드핏 배너 */}
           <div className="mt-6 sm:mt-8 overflow-hidden">
-            <CoupangPartnersBanner />
+            <KakaoAdFit />
           </div>
 
 {/* Ziwei section */}
@@ -99,6 +99,11 @@ export default function Home() {
             </div>
           </div>
 
+          {/* 광고: 자미두수 섹션 바로 아래(가이드 섹션 위) — 쿠팡 파트너스 추천 상품 배너 */}
+          <div className="mt-6 sm:mt-8 overflow-hidden">
+            <CoupangPartnersBanner />
+          </div>
+
           {/* Guide section */}
           <div className="mt-6 sm:mt-8 p-4 sm:p-6 bg-gradient-to-r from-emerald-50 to-teal-50 border-2 border-emerald-200 rounded-2xl">
             <div className="flex items-center justify-center gap-2 mb-3">
@@ -115,11 +120,6 @@ export default function Home() {
                 {t.home.guide.button}
               </a>
             </div>
-          </div>
-
-          {/* 광고: 카카오 애드핏 (쿠팡 파트너스 배너는 상단 '운세 보러 가기' 버튼 바로 아래에 배치) */}
-          <div className="mt-6 sm:mt-8 overflow-hidden">
-            <KakaoAdFit />
           </div>
 
           {/* Footer Links */}
