@@ -77,6 +77,11 @@ export default function Home() {
             </a>
           </div>
 
+          {/* 광고: '운세 보러 가기' 버튼 바로 아래 — 쿠팡 파트너스 추천 상품 배너 */}
+          <div className="mt-8">
+            <CoupangPartnersBanner />
+          </div>
+
 {/* Ziwei section */}
           <div className="mt-8 p-6 bg-gradient-to-r from-violet-50 to-indigo-50 border-2 border-violet-200 rounded-2xl">
             <div className="flex items-center justify-center gap-2 mb-3">
@@ -112,9 +117,8 @@ export default function Home() {
             </div>
           </div>
 
-          {/* 광고: 쿠팡 파트너스 추천 상품 배너 + 카카오 애드핏 */}
-          <div className="mt-8 space-y-6">
-            <CoupangPartnersBanner />
+          {/* 광고: 카카오 애드핏 (쿠팡 파트너스 배너는 상단 '운세 보러 가기' 버튼 바로 아래에 배치) */}
+          <div className="mt-8">
             <KakaoAdFit />
           </div>
 
