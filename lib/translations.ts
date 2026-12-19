@@ -39,6 +39,10 @@ export const translations = {
       creditBefore: "사주·자미두수 계산 엔진: ",
       creditAfter: " © 2026 Jang-Ho Hwang · MIT License"
     },
+    coupang: {
+      // 쿠팡 파트너스 다이나믹 배너 아래에 항상 함께 붙는 공정위 대가성 문구
+      disclosure: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+    },
     fortune: {
       title: "🔮 2027년 운세",
       subtitle: "양력 생년월일을 입력하세요",
@@ -263,6 +267,10 @@ export const translations = {
       contactBefore: "Contact: ",
       creditBefore: "Saju & Zi Wei calculation engine: ",
       creditAfter: " © 2026 Jang-Ho Hwang · MIT License"
+    },
+    coupang: {
+      // 공정위 대가성 문구는 영문 화면에서도 한국어 원문을 그대로 함께 표시합니다.
+      disclosure: "As a Coupang Partners affiliate, we earn a commission from qualifying purchases. 이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
     },
     fortune: {
       title: "🔮 2027 Fortune Reading",

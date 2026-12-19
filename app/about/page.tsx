@@ -264,9 +264,11 @@ export default function AboutPage() {
             <section>
               <h2 className="mb-2 text-xl font-bold text-slate-900">광고와 운영</h2>
               <p>
-                이 사이트는 무료로 운영되며, 운영 비용은 Google AdSense 광고로 충당합니다. 광고의
-                선택과 게재는 Google의 정책에 따라 이루어지고, 광고 내용은 이 사이트의 해석과
-                무관합니다. 광고에 쓰이는 쿠키와 맞춤 광고 설정은{" "}
+                이 사이트는 무료로 운영되며, 운영 비용은 Google AdSense·카카오 애드핏 광고와
+                쿠팡 파트너스 제휴 배너로 충당합니다. 광고의 선택과 게재는 각 광고 사업자의
+                정책에 따라 이루어지고, 광고 내용은 이 사이트의 해석과 무관합니다. 쿠팡 파트너스
+                배너를 통한 구매에는 일정액의 수수료가 지급되며, 해당 배너에는 대가성 문구를
+                함께 표시합니다. 광고에 쓰이는 쿠키와 맞춤 광고 설정은{" "}
                 <a href="/privacy" className="text-purple-600 underline underline-offset-2">
                   개인정보처리방침
                 </a>
@@ -278,8 +280,8 @@ export default function AboutPage() {
               <h2 className="mb-2 text-xl font-bold text-slate-900">운영자와 문의</h2>
               <p>
                 sajuopen.com은 법인 없이 개인이 직접 만들고 운영하는 정보 서비스입니다. 명리학과
-                자미두수를 공부하면서 정리한 내용을 무료로 나누는 것이 목적이고, 상업적 제휴나
-                유료 상담은 하지 않습니다.
+                자미두수를 공부하면서 정리한 내용을 무료로 나누는 것이 목적이고, 유료 상담은
+                하지 않습니다.
               </p>
               <div id="contact" className="mt-4 scroll-mt-24 rounded-xl border border-slate-200 bg-slate-50 p-5">
                 <p className="text-sm font-semibold text-slate-900">문의·오류 제보</p>

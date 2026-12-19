@@ -4,6 +4,7 @@ import { useLanguage } from '@/lib/LanguageContext';
 import LanguageToggle from './components/LanguageToggle';
 import HomeGuideList from './components/HomeGuideList';
 import KakaoAdFit from './components/KakaoAdFit';
+import CoupangPartnersBanner from './components/CoupangPartnersBanner';
 
 export default function Home() {
   const { t } = useLanguage();
@@ -111,8 +112,9 @@ export default function Home() {
             </div>
           </div>
 
-          {/* 광고 */}
-          <div className="mt-8">
+          {/* 광고: 쿠팡 파트너스 추천 상품 배너 + 카카오 애드핏 */}
+          <div className="mt-8 space-y-6">
+            <CoupangPartnersBanner />
             <KakaoAdFit />
           </div>
 

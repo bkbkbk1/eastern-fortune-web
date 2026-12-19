@@ -6,6 +6,7 @@ import LanguageToggle from '../components/LanguageToggle';
 import ShareButton from '../components/ShareButton';
 import PageInfoSections from '../components/PageInfoSections';
 import KakaoAdFit from '../components/KakaoAdFit';
+import CoupangPartnersBanner from '../components/CoupangPartnersBanner';
 import { isInNativeApp, requestPayment, type PaymentToken } from '@/lib/solana-bridge';
 
 export default function FortunePage() {
@@ -355,6 +356,11 @@ export default function FortunePage() {
               <p className="text-gray-700 whitespace-pre-line">{result.fortune.overall}</p>
             </div>
 
+            {/* 쿠팡 파트너스 배너: 핵심 분석과 세부 운세 사이 (결과가 나온 화면에만) */}
+            <div className="my-6">
+              <CoupangPartnersBanner />
+            </div>
+
             {/* Teaser sections - show first 2 lines each */}
             {[
               { emoji: '💼', key: 'workplace' as const, title: t.fortune.result.sections.workplace, border: 'border-blue-200' },
@@ -495,6 +501,11 @@ export default function FortunePage() {
               </div>
             )}
 
+            {/* 쿠팡 파트너스 배너: 결과 하단 (결과가 나온 화면에만) */}
+            <div className="my-6">
+              <CoupangPartnersBanner />
+            </div>
+
             <button
               onClick={resetAll}
               className="w-full mt-2 text-gray-500 hover:text-gray-700 transition-all text-sm"
@@ -541,6 +552,9 @@ export default function FortunePage() {
                 </div>
                 <p className="text-gray-700 whitespace-pre-line">{result.fortune.overall}</p>
               </div>
+
+              {/* 쿠팡 파트너스 배너: 종합운과 세부 운세 사이 */}
+              <CoupangPartnersBanner />
 
               <div className="bg-white border-2 border-blue-200 rounded-xl p-5">
                 <div className="flex items-center gap-2 mb-2">
@@ -705,6 +719,9 @@ export default function FortunePage() {
                 </div>
                 <p className="text-gray-700 font-medium whitespace-pre-line">{result.fortune.advice}</p>
               </div>
+
+              {/* 쿠팡 파트너스 배너: 결과 하단 */}
+              <CoupangPartnersBanner />
             </div>
 
             <ShareButton className="w-full mb-3" label={t.fortune.share.shareResult} />
