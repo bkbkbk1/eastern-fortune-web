@@ -639,7 +639,7 @@ export async function interpretSaju(
       temperature: 0.7,
       max_tokens: 5000,
       response_format: { type: 'json_object' },
-    }, { timeout: 50000 });
+    }, { timeout: 55000 });
 
     const result = completion.choices[0].message.content;
     if (!result) {
