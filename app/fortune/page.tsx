@@ -500,7 +500,7 @@ export default function FortunePage() {
                 >
                   {t.fortune.preview.viewFull}
                 </button>
-                <ShareButton className="w-full mt-3" label={t.fortune.share.copy} />
+                <ShareButton className="w-full mt-3" label={t.fortune.share.shareResult} />
               </div>
             )}
 

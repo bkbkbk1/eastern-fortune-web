@@ -496,7 +496,7 @@ export default function ZiweiPage() {
                   >
                     {ziwei.preview.viewFull}
                   </button>
-                  <ShareButton className="w-full mt-3" label={t.fortune.share.copy} />
+                  <ShareButton className="w-full mt-3" label={t.fortune.share.shareResult} />
                 </div>
               )}
 

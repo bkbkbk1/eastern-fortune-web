@@ -111,8 +111,10 @@ export const translations = {
         button: "🔗 결과 공유하기",
         copy: "🔗 링크 복사",
         copied: "링크가 복사되었습니다!",
+        copiedShort: "복사됨!",
+        xShare: "𝕏 공유",
         title: "2027 정미년 AI 사주·자미두수 운세",
-        text: "AI가 풀어주는 2027년 정미년 사주·자미두수 운세, 나도 확인해보세요! 👉 https://sajuopen.com",
+        text: "2027 정미년 내 사주 결과 보고 왔는데 생각보다 꽤 잘 맞네요 👀 로그인 없이 무료로 한 번 보세요!",
         manualCopy: "아래 링크를 복사해서 공유하세요:",
         shareResult: "📋 내 사주 결과 공유하기"
       },
@@ -340,8 +342,10 @@ export const translations = {
         button: "🔗 Share result",
         copy: "🔗 Copy link",
         copied: "Link copied!",
+        copiedShort: "Copied!",
+        xShare: "𝕏 Post",
         title: "2027 Fire Sheep AI Saju & Zi Wei Fortune",
-        text: "Check out my 2027 Saju and Zi Wei Dou Shu reading 👉 https://sajuopen.com",
+        text: "Checked my 2027 fortune on sajuopen — no login, totally free!",
         manualCopy: "Copy and share this link:",
         shareResult: "📋 Share my reading"
       },
