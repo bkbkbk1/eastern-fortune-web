@@ -319,6 +319,9 @@ export default function FortunePage() {
           </div>
         )}
 
+        {/* 카카오 애드핏: 입력 단계(버튼 바로 아래) — 결과 화면에서는 하단으로 이동해 1개만 마운트 */}
+        {step <= 3 && <KakaoAdFit className="mt-6 overflow-hidden" />}
+
         {/* Step 4: Free Preview + Payment */}
         {step === 4 && result && !paid && (
           <div>
@@ -737,7 +740,7 @@ export default function FortunePage() {
       )}
 
       {!loading && <PageInfoSections variant="fortune" />}
-      {!loading && <KakaoAdFit />}
+      {!loading && step >= 4 && <KakaoAdFit />}
       </div>
     </div>
   );
